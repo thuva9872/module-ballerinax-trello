@@ -21,10 +21,23 @@ import ballerina/constraint;
 import ballerina/data.jsondata;
 import ballerina/http;
 
-public type EnterpriseIdp record {
-    string? loginUrl?;
-    string? certificate?;
-    boolean requestSigned?;
+# Profile data with restricted visibility. These fields are visible only to members of the
+# same organization. The values here (full name, for example) may differ from the values
+# at the top level of the response.
+public type Member_nonPublic record {
+    string fullName?;
+    string initials?;
+    # A URL that references the non-public avatar for the member
+    string avatarUrl?;
+    string avatarHash?;
+};
+
+public type MemberPrefs_timezoneInfo record {
+    int offsetCurrent?;
+    string timezoneCurrent?;
+    int offsetNext?;
+    string dateNext?;
+    string timezoneNext?;
 };
 
 # Represents the Queries record for the operation: cardsidmembersvoted-1
@@ -33,10 +46,10 @@ public type Cardsidmembersvoted1Queries record {
     TrelloID value;
 };
 
-public type EnterpriseLicenses record {
-    decimal totalMembers?;
-    EnterpriseLicensesRelatedEnterprises[] relatedEnterprises?;
-    decimal? maxMembers?;
+public type EnterpriseAuditLog_member record {
+    TrelloID id?;
+    string username?;
+    string fullName?;
 };
 
 # Represents the Queries record for the operation: put-members-id-boardbackgrounds-idbackground
@@ -62,43 +75,29 @@ public type GetMembersIdTokensQueries record {
     boolean webhooks = false;
 };
 
-public type ActionDisplayEntitiesMemberCreator record {
-    TrelloID id?;
-    string text?;
-    string 'type?;
-    string username?;
-};
-
-public type ActionData record {
-    string text?;
-    ActionDataList list?;
-    ActionDataCard card?;
-    ActionDataBoard board?;
-};
-
 public type Prefs record {
-    string backgroundBrightness?;
-    string comments?;
-    string backgroundTopColor?;
-    boolean canBeEnterprise?;
+    "org"|"board"|"private"|"public" permissionLevel?;
     boolean hideVotes?;
-    string backgroundImage?;
-    boolean canBeOrg?;
-    string backgroundBottomColor?;
     "disabled"|"enabled" voting?;
-    boolean calendarFeedEnabled?;
-    boolean backgroundTile?;
-    boolean canBePublic?;
-    boolean canBePrivate?;
-    ImageDescriptor[] backgroundImageScaled?;
-    "org"|"board" permissionLevel?;
-    CardAging cardAging?;
-    boolean canInvite?;
+    string comments?;
     "admins"|"members" invitations?;
-    boolean isTemplate?;
-    TrelloID background?;
-    boolean cardCovers?;
     boolean selfJoin?;
+    boolean cardCovers?;
+    boolean isTemplate?;
+    CardAging cardAging?;
+    boolean calendarFeedEnabled?;
+    TrelloID background?;
+    string backgroundImage?;
+    ImageDescriptor[] backgroundImageScaled?;
+    boolean backgroundTile?;
+    string backgroundBrightness?;
+    string backgroundBottomColor?;
+    string backgroundTopColor?;
+    boolean canBePublic?;
+    boolean canBeEnterprise?;
+    boolean canBeOrg?;
+    boolean canBePrivate?;
+    boolean canInvite?;
 };
 
 # Represents the Queries record for the operation: put-actions-id-text
@@ -121,6 +120,12 @@ public type PutBoardsIdMembersQueries record {
     string email;
 };
 
+public type EnterpriseAuditLog_memberCreator record {
+    TrelloID id?;
+    string username?;
+    string fullName?;
+};
+
 # Represents the Queries record for the operation: post-members-id-savedsearches
 public type PostMembersIdSavedsearchesQueries record {
     # The position of the saved search. `top`, `bottom`, or a positive float
@@ -131,24 +136,27 @@ public type PostMembersIdSavedsearchesQueries record {
     string name;
 };
 
+public type Action_data_board record {
+    TrelloID id?;
+    string name?;
+    string shortLink?;
+};
+
 # Represents the Queries record for the operation: get-cards-id-members
 public type GetCardsIdMembersQueries record {
     # `all` or a comma-separated list of member [fields](/cloud/trello/guides/rest-api/object-definitions/)
     string fields = "avatarHash,fullName,initials,username";
 };
 
-public type CustomFieldItemsValue record {
-    string checked?;
+public type Action_limits_reactions record {
+    Action_limits_reactions_perAction perAction?;
+    Action_limits_reactions_perAction uniquePerAction?;
 };
 
 # Represents the Queries record for the operation: get-checklists-id-checkitems-idcheckitem
 public type GetChecklistsIdCheckitemsIdcheckitemQueries record {
     # One of: `all`, `name`, `nameData`, `pos`, `state`, `type`, `due`, `dueReminder`, `idMember`,
     "all"|"name"|"nameData"|"pos"|"state"|"type"|"due"|"dueReminder"|"idMember" fields = "all";
-};
-
-public type CustomFieldDisplayValue record {
-    string text?;
 };
 
 # Provides a set of configurations for controlling the behaviours when communicating with a remote HTTP endpoint.
@@ -193,6 +201,26 @@ public type ConnectionConfig record {|
     boolean laxDataBinding = true;
 |};
 
+public type Enterprise_licenses record {
+    decimal? maxMembers?;
+    decimal totalMembers?;
+    Enterprise_licenses_relatedEnterprises[] relatedEnterprises?;
+};
+
+public type Action_data_card record {
+    TrelloID id?;
+    string name?;
+    int idShort?;
+    string shortLink?;
+};
+
+public type Plugin_listing record {
+    string name?;
+    string locale?;
+    string description?;
+    string overview?;
+};
+
 public type InlineParameterItemsIdMembers TrelloID;
 
 # Represents the Queries record for the operation: get-cards-id-list
@@ -212,6 +240,10 @@ public type CardsidCardcustomFieldidCustomFielditemValue record {
 public type IdOneOf2 string;
 
 public type id_4 string|TrelloID;
+
+public type Plugin_usageBrackets record {
+    int boards?;
+};
 
 # Represents the Queries record for the operation: get-notifications-id-card
 public type GetNotificationsIdCardQueries record {
@@ -268,6 +300,13 @@ public type GetEnterprisesIdClaimableOrganizationsQueries record {
     string name?;
 };
 
+public type OrganizationPrefs record {
+    record {} boardVisibilityRestrict?;
+    record {} boardDeleteRestrict?;
+    ("computer"|"trello"|"google-drive"|"box"|"onedrive"|"link")[] attachmentRestrictions?;
+    "org"|"private"|"public"|"enterprise"|"domain" permissionLevel?;
+};
+
 # Represents the Queries record for the operation: get-boards-id-memberships
 public type GetBoardsIdMembershipsQueries record {
     # One of `admins`, `all`, `none`, `normal`
@@ -313,21 +352,29 @@ public type Pos PosOneOf1|PosPosOneOf12;
 
 public type Pos1OneOf1 "top"|"bottom";
 
-# Profile data with restricted visibility. These fields are visible only to members of the
-# same organization. The values here (full name, for example) may differ from the values
-# at the top level of the response
-public type MemberNonPublic record {
-    # A URL that references the non-public avatar for the member
-    string avatarUrl?;
-    string avatarHash?;
-    string initials?;
-    string fullName?;
+public type Enterprise_licenses_relatedEnterprises record {
+    string name?;
+    string displayName?;
+    decimal count?;
 };
 
-public type ActionDataBoard record {
-    string name?;
-    TrelloID id?;
-    string shortLink?;
+public type MemberPrefs_privacy record {
+    "public"|"private"|"collaborator" fullName?;
+    "public"|"private"|"collaborator" avatar?;
+};
+
+public type Action_data record {
+    string text?;
+    Action_data_card card?;
+    Action_data_board board?;
+    Action_data_list list?;
+};
+
+public type Action_display_entities_contextOn record {
+    string 'type?;
+    string translationKey?;
+    boolean hideIfContext?;
+    TrelloID idContext?;
 };
 
 public type id_1 TrelloID|string;
@@ -336,14 +383,20 @@ public type id_3 TrelloID|string;
 
 public type id_2 TrelloID|string;
 
+public type Enterprise_prefs record {
+    boolean ssoOnly?;
+    Enterprise_prefs_signup signup?;
+    string? mandatoryTransferDate?;
+    string brandingColor?;
+    boolean autoJoinOrganizations?;
+    record {} notifications?;
+    decimal? maxMembers?;
+};
+
 # Represents the Queries record for the operation: get-labels-id
 public type GetLabelsIdQueries record {
     # all or a comma-separated list of [fields](/cloud/trello/guides/rest-api/object-definitions/)
     string fields = "all";
-};
-
-public type CustomStickerScaled record {
-    TrelloID id?;
 };
 
 public type InlineParameterItemsIdLabels TrelloID;
@@ -355,19 +408,11 @@ public type GetCardsIdStickersQueries record {
 };
 
 public type SavedSearch record {
-    PosStringOrNumber pos?;
-    string query?;
-    string name?;
     TrelloID id?;
+    string name?;
+    string query?;
+    posStringOrNumber pos?;
 };
-
-public type ExportStatus record {
-    string stage?;
-    boolean finished?;
-    decimal attempts?;
-};
-
-public type CheckItemStatesOneOf1 string;
 
 # Represents the Queries record for the operation: put-enterprises-id-members-idmember-licensed
 public type PutEnterprisesIdMembersIdmemberLicensedQueries record {
@@ -376,32 +421,20 @@ public type PutEnterprisesIdMembersIdmemberLicensedQueries record {
 };
 
 public type PendingOrganizations record {
+    TrelloID id?;
+    TrelloID idMember?;
+    PendingOrganizations_memberRequestor memberRequestor?;
     string date?;
     string displayName?;
-    TrelloID idMember?;
     decimal membershipCount?;
-    TrelloID id?;
-    PendingOrganizationsMemberRequestor memberRequestor?;
     string? logoUrl?;
-    PendingOrganizationsTransferability transferability?;
+    PendingOrganizations_transferability transferability?;
 };
 
 # Represents the Queries record for the operation: get-notifications-id-organization
 public type GetNotificationsIdOrganizationQueries record {
     # `all` or a comma-separated list of organization [fields](/cloud/trello/guides/rest-api/object-definitions/)
     OrganizationFields fields?;
-};
-
-public type ClaimableOrganizationsOrganizations record {
-    # The date of the most recent activity on any of the boards in the workspace. If the workspace has no boards, or the boards have no activity, this value will be null
-    string? dateLastActive?;
-    decimal activeMembershipCount?;
-    string displayName?;
-    string name?;
-    TrelloID id?;
-    string? logoUrl?;
-    TrelloID[] idActiveAdmins?;
-    decimal[] products?;
 };
 
 public type Notification record {
@@ -413,8 +446,8 @@ public type Notification record {
     string data?;
     Card card?;
     Board board?;
-    TrelloID idMemberCreator?;
-    TrelloID idAction?;
+    anydata idMemberCreator?;
+    anydata idAction?;
     record {}[] reactions?;
 };
 
@@ -434,11 +467,6 @@ public type GetEnterprisesIdSignupurlQueries record {
     boolean confirmationAccepted = false;
     # Any valid URL
     string? returnUrl?;
-};
-
-public type MemberPrefsTwoFactor record {
-    boolean needsNewBackups?;
-    boolean enabled?;
 };
 
 # Represents the Queries record for the operation: put-boards-id-myPrefs-showsidebar
@@ -550,6 +578,16 @@ public type GetActionsIdMemberQueries record {
 public type PostCardsIdIdlabelsQueries record {
     # The ID of the label to add
     TrelloID value?;
+};
+
+public type PendingOrganizations_memberRequestor record {
+    TrelloID id?;
+    string fullName?;
+};
+
+public type Action_display record {
+    string translationKey?;
+    Action_display_entities entities?;
 };
 
 # Represents the Queries record for the operation: put-labels-id
@@ -666,20 +704,19 @@ public type PutOrganizationsIdMembersQueries record {
     string email;
 };
 
+public type CustomField_display record {
+    boolean cardFront?;
+    string name?;
+    string pos?;
+    CustomField_display_options[] options?;
+};
+
 public type InlineResponse2001 Member;
 
 # Represents the Queries record for the operation: get-members-id-organizationsinvited
 public type GetMembersIdOrganizationsinvitedQueries record {
     # `all` or a comma-separated list of organization [fields](/cloud/trello/guides/rest-api/object-definitions/)
     OrganizationFields fields?;
-};
-
-public type CustomFieldDisplayOptions record {
-    string color?;
-    decimal pos?;
-    TrelloID id?;
-    TrelloID idCustomField?;
-    CustomFieldDisplayValue value?;
 };
 
 public type InlineResponse2003 Board;
@@ -798,14 +835,19 @@ public type PostMembersIdCustomstickersQueries record {
     record {byte[] fileContent; string fileName;} file;
 };
 
-public type CardIdChecklists Checklist|TrelloID;
+public type Action_display_entities record {
+    Action_display_entities_contextOn contextOn?;
+    Action_display_entities_card card?;
+    Action_display_entities_comment comment?;
+    Action_display_entities_memberCreator memberCreator?;
+};
 
 public type Label record {
-    TrelloID idBoard?;
-    Color? color?;
-    # The name displayed for the label
-    string? name?;
     TrelloID id?;
+    TrelloID idBoard?;
+    # The name displayed for the label.
+    string? name?;
+    Color? color?;
 };
 
 # Represents the Queries record for the operation: get-boards-id-lists
@@ -833,6 +875,14 @@ public type GetBatchQueries record {
     string urls;
 };
 
+public type Action_display_entities_card record {
+    string 'type?;
+    boolean hideIfContext?;
+    TrelloID id?;
+    string shortLink?;
+    string text?;
+};
+
 # Represents the Queries record for the operation: post-boards-id-lists
 public type PostBoardsIdListsQueries record {
     # Determines the position of the list. Valid values: `top`, `bottom`, or a positive number
@@ -842,17 +892,17 @@ public type PostBoardsIdListsQueries record {
 };
 
 public type Attachment record {
-    string date?;
-    Color? edgeColor?;
-    float pos?;
-    string? bytes?;
-    TrelloID idMember?;
-    string name?;
-    string[] previews?;
     TrelloID id?;
+    string? bytes?;
+    string date?;
+    anydata edgeColor?;
+    TrelloID idMember?;
     boolean isUpload?;
     string mimeType?;
+    string name?;
+    string[] previews?;
     string url?;
+    float pos?;
 };
 
 # Represents the Queries record for the operation: get-enterprises-id-pendingOrganizations
@@ -863,12 +913,8 @@ public type GetEnterprisesIdPendingOrganizationsQueries record {
     string inactiveSince?;
 };
 
-public type ActionDisplayEntitiesCard record {
-    boolean hideIfContext?;
-    TrelloID id?;
-    string text?;
-    string 'type?;
-    string shortLink?;
+public type CustomFieldItems_value record {
+    string checked?;
 };
 
 # Represents the Queries record for the operation: get-cards-id
@@ -930,14 +976,10 @@ public type GetMembersIdBoardsinvitedQueries record {
 
 public type CustomFieldItems record {
     TrelloID id?;
-    "card"|"board"|"member" modelType?;
-    CustomFieldItemsValue value?;
+    CustomFieldItems_value value?;
     TrelloID idCustomField?;
     TrelloID idModel?;
-};
-
-public type CardBadgesAttachmentsByType record {
-    CardBadgesAttachmentsByTypeTrello trello?;
+    "board"|"member"|"organization"|"enterprise"|"Board"|"Member"|"Organization"|"Enterprise" modelType?;
 };
 
 # Represents the Queries record for the operation: enterprises-id-members-idMember-deactivated
@@ -973,6 +1015,14 @@ public type GetActionsIdCardQueries record {
     CardFields fields?;
 };
 
+public type EnterpriseAuditLog_organization_enterpriseJoinRequest record {
+    TrelloID idEnterprise?;
+    TrelloID idMember?;
+    string date?;
+};
+
+public type posStringOrNumber "top"|"bottom"|float;
+
 public type IdPluginListingBody record {
     # The overview to show for the given locale
     string overview?;
@@ -985,18 +1035,23 @@ public type IdPluginListingBody record {
 };
 
 public type ImageDescriptor record {
-    # The width of the image
+    # The width of the image.
     int width?;
-    # The URL of the image
-    string url?;
-    # The height of the image
+    # The height of the image.
     int height?;
+    # The URL of the image.
+    string url?;
 };
 
 # Represents the Queries record for the operation: post-organizations-id-exports
 public type PostOrganizationsIdExportsQueries record {
     # Whether the CSV should include attachments or not
     boolean attachments = true;
+};
+
+public type CheckItemState record {
+    TrelloID idCheckItem?;
+    string state?;
 };
 
 # Represents the Queries record for the operation: post-checklists
@@ -1019,12 +1074,6 @@ public type PostCardsIdActionsCommentsQueries record {
 };
 
 public type InlineParameterItemsFields AttachmentFields;
-
-public type EnterpriseOrganizationPrefs record {
-    record {} boardDeleteRestrict?;
-    ("computer"|"trello"|"google-drive"|"box"|"onedrive"|"link")[] attachmentRestrictions?;
-    record {} boardVisibilityRestrict?;
-};
 
 public type Color "yellow"|"purple"|"blue"|"red"|"green"|"orange"|"black"|"sky"|"pink"|"lime"?;
 
@@ -1068,23 +1117,27 @@ public type PutEnterprisesIdEnterpriseJoinRequestBulkQueries record {
     InlineParameterItemsIdOrganizations1[] idOrganizations;
 };
 
+public type MemberPrefs_twoFactor record {
+    boolean enabled?;
+    boolean needsNewBackups?;
+};
+
 # Represents the Queries record for the operation: post-enterprises-id-tokens
 public type PostEnterprisesIdTokensQueries record {
     # One of: `1hour`, `1day`, `30days`, `never`
     string expiration = "none";
 };
 
+public type BoardBackground_scaled record {
+    int width?;
+    int height?;
+    string url?;
+};
+
 # Represents the Queries record for the operation: get-cards-id-stickers-idsticker
 public type GetCardsIdStickersIdstickerQueries record {
     # `all` or a comma-separated list of sticker [fields](/cloud/trello/guides/rest-api/object-definitions/)
     string fields = "all";
-};
-
-public type ActionDisplayEntities record {
-    ActionDisplayEntitiesMemberCreator memberCreator?;
-    ActionDisplayEntitiesComment comment?;
-    ActionDisplayEntitiesContextOn contextOn?;
-    ActionDisplayEntitiesCard card?;
 };
 
 public type Checklist record {
@@ -1143,6 +1196,12 @@ public type PostOrganizationsQueries record {
     string desc?;
 };
 
+public type Action_limits_reactions_perAction record {
+    string status?;
+    decimal disableAt?;
+    decimal warnAt?;
+};
+
 # Represents the Queries record for the operation: put-boards-id-myPrefs-showsidebarboardactions
 public type PutBoardsIdMyPrefsShowsidebarboardactionsQueries record {
     # Determines whether to show the sidebar board actions
@@ -1150,17 +1209,32 @@ public type PutBoardsIdMyPrefsShowsidebarboardactionsQueries record {
 };
 
 public type Action record {
-    string date?;
-    ActionData data?;
-    ActionDisplay display?;
-    ActionMemberCreator memberCreator?;
     TrelloID id?;
-    string 'type?;
     TrelloID idMemberCreator?;
-    ActionLimits limits?;
+    Action_data data?;
+    string 'type?;
+    string date?;
+    Action_limits limits?;
+    Action_display display?;
+    Action_memberCreator memberCreator?;
+};
+
+public type Card_badges_attachmentsByType record {
+    Card_badges_attachmentsByType_trello trello?;
 };
 
 public type OrganizationFields "id"|"name";
+
+public type Action_memberCreator record {
+    TrelloID id?;
+    boolean activityBlocked?;
+    string avatarHash?;
+    string avatarUrl?;
+    string fullName?;
+    anydata idMemberReferrer?;
+    string initials?;
+    string username?;
+};
 
 # Represents the Queries record for the operation: post-cards-id-stickers
 public type PostCardsIdStickersQueries record {
@@ -1179,32 +1253,16 @@ public type PostCardsIdStickersQueries record {
     int zIndex;
 };
 
+public type CustomSticker_scaled record {
+    TrelloID id?;
+};
+
+public type ReactionsSummary record {
+};
+
 public type Attachments AttachmentsOneOf1|AttachmentsAttachmentsOneOf12;
 
-public type MembershipMember record {
-    string avatarURL?;
-    string initials?;
-    string id?;
-    string fullname?;
-    string memberType?;
-    string dateLastImpression?;
-    boolean confirmed?;
-    string email?;
-    string username?;
-};
-
-public type ActionMemberCreator record {
-    boolean activityBlocked?;
-    string avatarHash?;
-    string avatarUrl?;
-    string initials?;
-    TrelloID idMemberReferrer?;
-    string fullName?;
-    TrelloID id?;
-    string username?;
-};
-
-# The fields on a Card
+# The fields on a Card.
 public type CardFields "id"|"address"|"badges"|"checkItemStates"|"closed"|"coordinates"|"creationMethod"|"dueComplete"|"dateLastActivity"|"desc"|"descData"|"due"|"dueReminder"|"idBoard"|"idChecklists"|"idLabels"|"idList"|"idMembers"|"idMembersVoted"|"idShort"|"idAttachmentCover"|"labels"|"limits"|"locationName"|"manualCoverAttachment"|"name"|"pos"|"shortLink"|"shortUrl"|"subscribed"|"url"|"cover"|"isTemplate";
 
 # Represents the Queries record for the operation: post-boards
@@ -1251,14 +1309,6 @@ public type PostBoardsQueries record {
     string desc?;
     # The Power-Ups that should be enabled on the new board. One of: `all`, `calendar`, `cardAging`, `recap`, `voting`
     "all"|"calendar"|"cardAging"|"recap"|"voting" powerUps?;
-};
-
-public type MemberPrefsTimezoneInfo record {
-    string timezoneNext?;
-    int offsetCurrent?;
-    int offsetNext?;
-    string dateNext?;
-    string timezoneCurrent?;
 };
 
 # Represents the Queries record for the operation: put-boards-id
@@ -1323,17 +1373,16 @@ public type PutBoardsIdQueries record {
     string desc?;
 };
 
-public type EnterpriseAuditLogMemberCreator record {
-    string fullName?;
-    TrelloID id?;
-    string username?;
-};
-
 # An object containing the key and value to set for the card's Custom Field value. The key used to set the value should match the type of Custom Field defined. This is optional if Custom Field is list type
 public type CardsidCardcustomFieldsValue record {
     string date?;
     decimal number?;
     boolean checked?;
+    string text?;
+};
+
+public type Action_display_entities_comment record {
+    string 'type?;
     string text?;
 };
 
@@ -1350,6 +1399,14 @@ public type TrelloList record {
 };
 
 public type ListFields "id";
+
+public type CustomFieldOption record {
+    TrelloID id?;
+    TrelloID idCustomField?;
+    record {} value?;
+    string color?;
+    decimal pos?;
+};
 
 # Represents the Queries record for the operation: get-cards-id-checkitemstates
 public type GetCardsIdCheckitemstatesQueries record {
@@ -1400,10 +1457,11 @@ public type PutBoardsIdMyprefsEmailpositionQueries record {
     "bottom"|"top" value;
 };
 
-public type EnterpriseAuditLogOrganization record {
-    string name?;
+public type Action_display_entities_memberCreator record {
+    string 'type?;
     TrelloID id?;
-    EnterpriseAuditLogOrganizationEnterpriseJoinRequest? enterpriseJoinRequest?;
+    string username?;
+    string text?;
 };
 
 # Represents the Queries record for the operation: get-notifications-id-list
@@ -1494,13 +1552,31 @@ public type PutChecklistsIdFieldQueries record {
 
 public type InlineResponseItems2007 BoardBackground;
 
+public type CustomField_display_value record {
+    string text?;
+};
+
+public type Enterprise_prefs_signup record {
+    string banner?;
+    string bannerHtml?;
+};
+
+public type Card_cover record {
+    anydata idAttachment?;
+    anydata color?;
+    string? idUploadedBackground?;
+    "normal" size?;
+    "light"|"dark" brightness?;
+    boolean isTemplate?;
+};
+
 public type EnterpriseAuditLog record {
-    string date?;
-    EnterpriseAuditLogOrganization organization?;
-    EnterpriseAuditLogMemberCreator memberCreator?;
-    EnterpriseAuditLogMember member?;
-    string 'type?;
     TrelloID idAction?;
+    string 'type?;
+    string date?;
+    EnterpriseAuditLog_memberCreator memberCreator?;
+    EnterpriseAuditLog_organization organization?;
+    EnterpriseAuditLog_member member?;
 };
 
 public type InlineResponseItems2005 Organization;
@@ -1570,7 +1646,17 @@ public type GetNotificationsIdQueries record {
     MemberFields memberCreatorFields?;
 };
 
+public type Action_limits record {
+    Action_limits_reactions reactions?;
+};
+
 public type InlineResponseItems2001 Attachment;
+
+public type EnterpriseAuditLog_organization record {
+    EnterpriseAuditLog_organization_enterpriseJoinRequest? enterpriseJoinRequest?;
+    TrelloID id?;
+    string name?;
+};
 
 # Represents the Queries record for the operation: get-cards-id-attachments
 public type GetCardsIdAttachmentsQueries record {
@@ -1580,41 +1666,16 @@ public type GetCardsIdAttachmentsQueries record {
     string fields = "all";
 };
 
-public type PendingOrganizationsTransferabilityNewBillableMembers record {
-    string avatarHash?;
-    string initials?;
-    string fullName?;
-    TrelloID id?;
-    string username?;
-};
-
-public type CardBadges record {
-    int comments?;
-    int attachments?;
-    CardBadgesAttachmentsByType attachmentsByType?;
-    string? 'start?;
-    boolean dueComplete?;
-    boolean description?;
-    boolean subscribed?;
-    string? due?;
-    boolean viewingMemberVoted?;
-    boolean location?;
-    int votes?;
-    string fogbugz?;
-    int checkItems?;
-    int checkItemsChecked?;
-};
-
 public type MemberPrefs record {
-    boolean colorBlind?;
-    MemberPrefsTwoFactor twoFactor?;
-    int minutesBetweenSummaries?;
-    string timezone?;
+    MemberPrefs_timezoneInfo timezoneInfo?;
+    MemberPrefs_privacy privacy?;
     boolean sendSummaries?;
+    int minutesBetweenSummaries?;
     int minutesBeforeDeadlineToNotify?;
-    MemberPrefsPrivacy privacy?;
-    MemberPrefsTimezoneInfo timezoneInfo?;
+    boolean colorBlind?;
     string locale?;
+    string timezone?;
+    MemberPrefs_twoFactor twoFactor?;
 };
 
 # Represents the Queries record for the operation: post-cards-id-checklists
@@ -1625,6 +1686,10 @@ public type PostCardsIdChecklistsQueries record {
     string pos?;
     # The name of the checklist
     string name?;
+};
+
+public type Plugin_icon record {
+    string url?;
 };
 
 public type Token record {
@@ -1642,38 +1707,34 @@ public type GetEnterprisesIdAdminsQueries record {
     string fields = "fullName, userName";
 };
 
-public type ActionLimits record {
-    ActionLimitsReactions reactions?;
-};
-
 public type Board record {
-    string? descData?;
-    string idTags?;
-    boolean pinned?;
-    BoardLabelNames labelNames?;
-    string shortUrl?;
-    string dateLastActivity?;
-    string? datePluginDisable?;
-    string shortLink?;
-    string memberships?;
-    string? creationMethod?;
-    boolean subscribed?;
-    boolean starred?;
-    TrelloID idOrganization?;
-    string dateLastView?;
     TrelloID id;
-    Limits limits?;
-    string powerUps?;
-    string? templateGallery?;
-    string url?;
-    Prefs prefs?;
-    boolean enterpriseOwned?;
-    int ixUpdate?;
-    # The name of the board
+    # The name of the board.
     string name?;
+    string desc?;
+    anydata? descData?;
     boolean closed?;
     TrelloID idMemberCreator?;
-    string desc?;
+    TrelloID idOrganization?;
+    boolean pinned?;
+    string url?;
+    string shortUrl?;
+    Prefs prefs?;
+    Board_labelNames labelNames?;
+    Limits limits?;
+    boolean starred?;
+    anydata memberships?;
+    string shortLink?;
+    boolean subscribed?;
+    anydata powerUps?;
+    string dateLastActivity?;
+    string dateLastView?;
+    string[] idTags?;
+    string? datePluginDisable?;
+    anydata? creationMethod?;
+    anydata? ixUpdate?;
+    string? templateGallery?;
+    boolean enterpriseOwned?;
 };
 
 # Represents the Queries record for the operation: get-members-id-boards
@@ -1700,12 +1761,12 @@ public type PutIdIdboardQueries record {
 public type InlineResponseItems20011 Memberships;
 
 public type Membership record {
-    boolean licensed?;
     boolean managed?;
-    MembershipMember member?;
+    boolean licensed?;
     boolean admin?;
     boolean deactivated?;
     boolean collaborator?;
+    Membership_member member?;
 };
 
 public type InlineResponseItems20012 PluginData;
@@ -1714,12 +1775,38 @@ public type InlineResponseItems20013 Tag;
 
 public type id TrelloID|string;
 
-public type InlineResponseItems20014 Member|Card|Board|Organization;
+public type InlineResponseItems20014 record {
+    record {} options?;
+    anydata[] boards?;
+    anydata[] cards?;
+    anydata[] organizations?;
+    anydata[] members?;
+};
+
+public type CustomField_display_options record {
+    TrelloID id?;
+    TrelloID idCustomField?;
+    CustomField_display_value value?;
+    string color?;
+    decimal pos?;
+};
 
 public type TransferrableOrganization record {
-    PendingOrganizationsTransferabilityNewBillableMembers[] restrictedMembers?;
     boolean transferrable?;
-    PendingOrganizationsTransferabilityNewBillableMembers[] newBillableMembers?;
+    PendingOrganizations_transferability_newBillableMembers[] newBillableMembers?;
+    PendingOrganizations_transferability_newBillableMembers[] restrictedMembers?;
+};
+
+public type Membership_member record {
+    string id?;
+    string fullname?;
+    string username?;
+    string dateLastImpression?;
+    string email?;
+    string initials?;
+    string avatarURL?;
+    string memberType?;
+    boolean confirmed?;
 };
 
 # Represents the Queries record for the operation: put-cards-id-actions-idaction-comments
@@ -1730,15 +1817,6 @@ public type PutCardsIdActionsIdactionCommentsQueries record {
 
 public type InlineResponseItems20010 Member;
 
-public type CardDescData record {
-    record {} emoji?;
-};
-
-public type EnterprisePrefsSignup record {
-    string banner?;
-    string bannerHtml?;
-};
-
 # Represents the Queries record for the operation: notificationsidmember
 public type NotificationsidmemberQueries record {
     # `all` or a comma-separated list of member [fields](/cloud/trello/guides/rest-api/object-definitions/)
@@ -1747,7 +1825,7 @@ public type NotificationsidmemberQueries record {
 
 public type PosStringOrNumberOneOf1 "top"|"bottom";
 
-public type AttachmentFields "id"|"bytes"|"date"|"edgeColor"|"idMember"|"isUpload"|"mimeType"|"name"|"previews"|"url"|"pos";
+public type AttachmentFields "all"|"id"|"bytes"|"date"|"edgeColor"|"idMember"|"isUpload"|"mimeType"|"name"|"previews"|"url"|"pos";
 
 # Represents the Queries record for the operation: get-members-id-customstickers-idsticker
 public type GetMembersIdCustomstickersIdstickerQueries record {
@@ -1761,73 +1839,50 @@ public type PutMembersIdBoardstarsIdstarQueries record {
     PosStringOrNumber pos?;
 };
 
-public type PendingOrganizationsTransferability record {
-    PendingOrganizationsTransferabilityNewBillableMembers[] restrictedMembers?;
-    boolean transferrable?;
-    PendingOrganizationsTransferabilityNewBillableMembers[] newBillableMembers?;
-};
-
-public type CardCover record {
-    boolean? idUploadedBackground?;
-    "light"|"dark" brightness?;
-    Color? color?;
-    "normal" size?;
-    TrelloID idAttachment?;
-    boolean isTemplate?;
+public type Card_descData record {
+    record {} emoji?;
 };
 
 public type Card record {
-    CardDescData descData?;
-    CardIdLabels[] idLabels?;
-    string shortUrl?;
-    string dateLastActivity?;
-    TrelloID idList?;
-    InlineParameterItemsIdLabels[] idMembersVoted?;
-    string shortLink?;
-    string? creationMethod?;
-    CardCover cover?;
-    string? dueReminder?;
-    boolean subscribed?;
-    float pos?;
-    CardIdChecklists[] idChecklists?;
     TrelloID id?;
-    Limits limits?;
     string? address?;
-    TrelloID idBoard?;
-    string? locationName?;
-    string? coordinates?;
-    CardCheckItemStates[] checkItemStates?;
-    string url?;
-    InlineParameterItemsIdLabels[] labels?;
-    CardBadges badges?;
-    InlineParameterItemsIdLabels[] idMembers?;
-    int idShort?;
-    string? due?;
-    TrelloID idAttachmentCover?;
-    string name?;
+    Card_badges badges?;
+    "separator"|"board"|"mirror"|"link"? cardRole?;
+    (string)[] checkItemStates?;
     boolean closed?;
-    boolean manualCoverAttachment?;
+    string? coordinates?;
+    string? creationMethod?;
+    string dateLastActivity?;
     string desc?;
-};
-
-public type EnterpriseAuditLogMember record {
-    string fullName?;
-    TrelloID id?;
-    string username?;
+    Card_descData descData?;
+    string? due?;
+    string? dueReminder?;
+    TrelloID idBoard?;
+    (Checklist|TrelloID)[] idChecklists?;
+    (Label|TrelloID)[] idLabels?;
+    TrelloID idList?;
+    (TrelloID)[] idMembers?;
+    (TrelloID)[] idMembersVoted?;
+    int idShort?;
+    anydata idAttachmentCover?;
+    (Label|TrelloID)[] labels?;
+    Limits limits?;
+    string? locationName?;
+    boolean manualCoverAttachment?;
+    anydata mirrorSourceId?;
+    string name?;
+    float pos?;
+    string shortLink?;
+    string shortUrl?;
+    boolean subscribed?;
+    string url?;
+    Card_cover cover?;
 };
 
 public type CustomEmoji record {
     string name?;
     TrelloID id?;
     string url?;
-};
-
-public type MemberMessagesDismissed record {
-    string name?;
-    string count?;
-    @jsondata:Name {value: "_id"}
-    TrelloID id?;
-    string lastDismissed?;
 };
 
 # Represents the Queries record for the operation: get-actions-idaction-reactions
@@ -1838,13 +1893,22 @@ public type GetActionsIdactionReactionsQueries record {
     boolean member = true;
 };
 
+public type BoardMyPrefs record {
+    boolean showSidebar?;
+    boolean showSidebarMembers?;
+    boolean showSidebarBoardActions?;
+    boolean showSidebarActivity?;
+    string? idEmailList?;
+    string emailPosition?;
+};
+
 public type CheckItem record {
-    string pos?;
     TrelloID idChecklist?;
-    string name?;
-    string? nameData?;
     "complete"|"incomplete" state?;
     TrelloID id?;
+    string name?;
+    anydata? nameData?;
+    string|decimal pos?;
 };
 
 # Represents the Queries record for the operation: get-cards-id-board
@@ -1879,26 +1943,18 @@ public type ApiKeysConfig record {|
 
 public type BlockedKey "notification_comment_card"|"notification_added_a_due_date"|"notification_changed_due_date"|"notification_card_due_soon"|"notification_removed_from_card"|"notification_added_attachment_to_card"|"notification_created_card"|"notification_moved_card"|"notification_archived_card"|"notification_unarchived_card";
 
-public type PendingOrganizationsMemberRequestor record {
-    string fullName?;
-    TrelloID id?;
-};
-
-public type BoardLabelNames record {
-    string orange?;
-    string red?;
-    string sky?;
-    string pink?;
-    string green?;
-    string blue?;
-    string lime?;
-    string yellow?;
-    string black?;
-    string purple?;
-};
-
 public type Organization record {
     TrelloID id?;
+    string name?;
+    string displayName?;
+    string dateLastActivity?;
+    OrganizationPrefs prefs?;
+    TrelloID idEnterprise?;
+    string offering?;
+    string url?;
+    TrelloID[] idBoards?;
+    anydata[] memberships?;
+    string[] premiumFeatures?;
 };
 
 public type BoardFields "id"|"name"|"desc"|"descData"|"closed"|"idMemberCreator"|"idOrganization"|"pinned"|"url"|"shortUrl"|"prefs"|"labelNames"|"starred"|"limits"|"memberships"|"enterpriseOwned";
@@ -1987,11 +2043,6 @@ public type GetChecklistsIdBoardQueries record {
     "all"|"name" fields = "all";
 };
 
-public type ActionDisplayEntitiesComment record {
-    string text?;
-    string 'type?;
-};
-
 # Represents the Queries record for the operation: put-enterprises-id-organizations
 public type PutEnterprisesIdOrganizationsQueries record {
     # ID of Organization to be transferred to Enterprise
@@ -2007,9 +2058,21 @@ public type GetMembersIdActionsQueries record {
 # Name of the organization
 public type Id2OneOf2 string;
 
-public type ActionLimitsReactions record {
-    ActionLimitsReactionsPerAction perAction?;
-    ActionLimitsReactionsPerAction uniquePerAction?;
+public type Card_badges record {
+    Card_badges_attachmentsByType attachmentsByType?;
+    boolean location?;
+    int votes?;
+    boolean viewingMemberVoted?;
+    boolean subscribed?;
+    string fogbugz?;
+    int checkItems?;
+    int checkItemsChecked?;
+    int comments?;
+    int attachments?;
+    boolean description?;
+    string? due?;
+    string? 'start?;
+    boolean dueComplete?;
 };
 
 # Represents the Queries record for the operation: get-enterprises-id-members-idmember
@@ -2104,11 +2167,11 @@ public type GetListsIdQueries record {
 public type Value1Value1Value1Value1OneOf1234 boolean;
 
 public type Export record {
+    TrelloID id?;
+    Export_status status?;
+    string startedAt?;
     string? size?;
     string? exportUrl?;
-    string startedAt?;
-    TrelloID id?;
-    ExportStatus status?;
 };
 
 # Represents the Queries record for the operation: post-webhooks
@@ -2122,13 +2185,6 @@ public type PostWebhooksQueries record {
     string callbackURL;
     # ID of the model to be monitored
     TrelloID idModel;
-};
-
-public type CustomFieldDisplay record {
-    string pos?;
-    string name?;
-    CustomFieldDisplayOptions[] options?;
-    boolean cardFront?;
 };
 
 # Represents the Queries record for the operation: put-organizations-id-members-idmember-deactivated
@@ -2163,6 +2219,11 @@ public type IdBoards IdBoardsOneOf1|TrelloID;
 public type IdCardCustomFieldsBody record {
     # An array of objects containing the custom field ID, key and value, and ID of list type option
     CardsidCardcustomFieldsCustomFieldItems[] customFieldItems?;
+};
+
+public type Action_data_list record {
+    TrelloID id?;
+    string name?;
 };
 
 # Represents the Queries record for the operation: post-members-id-onetimemessagesdismissed
@@ -2233,29 +2294,35 @@ public type GetNotificationsIdMembercreatorQueries record {
     MemberFields fields?;
 };
 
-public type LimitsAttachments record {
-    LimitsObject perBoard?;
-};
-
 public type Enterprise record {
+    TrelloID id?;
+    string name?;
     string displayName?;
-    string[] domains?;
-    boolean ssoActivationFailed?;
-    string dateOrganizationPrefsLastUpdated?;
-    boolean isRealEnterprise?;
     string? logoHash?;
     string? logoUrl?;
-    EnterprisePrefs prefs?;
-    decimal[] products?;
-    EnterpriseLicenses licenses?;
-    string[] enterpriseDomains?;
-    EnterpriseIdp idp?;
-    EnterpriseOrganizationPrefs organizationPrefs?;
+    Enterprise_prefs prefs?;
+    OrganizationPrefs organizationPrefs?;
+    boolean ssoActivationFailed?;
     TrelloID[] idAdmins?;
-    string name?;
-    TrelloID id?;
+    string[] enterpriseDomains?;
+    boolean isRealEnterprise?;
     TrelloID[] pluginWhitelistingEnabled?;
     TrelloID[] idOrganizations?;
+    decimal[] products?;
+    Enterprise_licenses licenses?;
+    string[] domains?;
+    string dateOrganizationPrefsLastUpdated?;
+    Enterprise_idp idp?;
+};
+
+public type PendingOrganizations_transferability record {
+    boolean transferrable?;
+    PendingOrganizations_transferability_newBillableMembers[] newBillableMembers?;
+    PendingOrganizations_transferability_newBillableMembers[] restrictedMembers?;
+};
+
+public type Limits_attachments record {
+    LimitsObject perBoard?;
 };
 
 public type InlineResponseItems200 BoardStars;
@@ -2270,9 +2337,25 @@ public type PutNotificationsIdUnreadQueries record {
     string value?;
 };
 
-public type MemberPrefsPrivacy record {
-    "public"|"private"|"collaborator" fullName?;
-    "public"|"private"|"collaborator" avatar?;
+public type Export_status record {
+    decimal attempts?;
+    boolean finished?;
+    string stage?;
+};
+
+public type Emoji_trello record {
+    string unified?;
+    string name?;
+    string native?;
+    string shortName?;
+    string[] shortNames?;
+    string text?;
+    anydata? texts?;
+    string category?;
+    decimal sheetX?;
+    decimal sheetY?;
+    string tts?;
+    string[] keywords?;
 };
 
 # Represents the Queries record for the operation: post-members-id-customemoji
@@ -2287,20 +2370,9 @@ public type CardAging "pirate"|"regular";
 
 public type PosStringOrNumberPosStringOrNumberOneOf12 float;
 
-public type EnterpriseAuditLogOrganizationEnterpriseJoinRequest record {
-    string date?;
-    TrelloID idEnterprise?;
-    TrelloID idMember?;
-};
-
 public type IdMembersBody record {
     # The full name of the user to as a member of the board. Must have a length of at least 1 and cannot begin nor end with a space
     string fullName?;
-};
-
-public type ActionDisplay record {
-    string translationKey?;
-    ActionDisplayEntities entities?;
 };
 
 # Represents the Queries record for the operation: put-checlists-id
@@ -2309,6 +2381,16 @@ public type PutCheclistsIdQueries record {
     PosStringOrNumber pos?;
     # Name of the new checklist being created. Should be length of 1 to 16384
     string name?;
+};
+
+public type Sticker record {
+    TrelloID id?;
+    decimal top?;
+    decimal left?;
+    int zIndex?;
+    decimal rotate?;
+    string image?;
+    string imageUrl?;
 };
 
 # Represents the Queries record for the operation: tokenstokenwebhooks-1
@@ -2322,64 +2404,58 @@ public type Tokenstokenwebhooks1Queries record {
 };
 
 public type Limits record {
-    LimitsAttachments attachments?;
+    Limits_attachments attachments?;
 };
 
 public type ViewFilter "all"|"closed"|"none"|"open";
 
 public type Member record {
-    string[] idEnterprisesDeactivated?;
-    string? aaEnrolledDate?;
-    TrelloID idMemberReferrer?;
+    TrelloID id?;
+    boolean activityBlocked?;
+    string avatarHash?;
+    string avatarUrl?;
     string bio?;
-    "gravatar"|"upload" avatarSource?;
-    TrelloID[]? idBoardsPinned?;
+    Card_descData bioData?;
+    boolean confirmed?;
+    string fullName?;
+    TrelloID idEnterprise?;
+    string[] idEnterprisesDeactivated?;
+    anydata idMemberReferrer?;
+    TrelloID[] idPremOrgsAdmin?;
+    string initials?;
+    "normal"|"ghost" memberType?;
     # Profile data with restricted visibility. These fields are visible only to members of the
     # same organization. The values here (full name, for example) may differ from the values
-    # at the top level of the response
-    MemberNonPublic nonPublic?;
-    boolean confirmed?;
-    int[] products?;
-    boolean activityBlocked?;
-    string uploadedAvatarHash?;
-    TrelloID id?;
-    TrelloID[] idOrganizations?;
-    string? aaEmail?;
-    string[] trophies?;
-    CardDescData bioData?;
-    string email?;
-    TrelloID[] idEnterprisesAdmin?;
-    LimitsObject limits?;
-    string uploadedAvatarUrl?;
-    MemberMessagesDismissed messagesDismissed?;
-    string avatarUrl?;
-    string initials?;
-    string[] oneTimeMessagesDismissed?;
+    # at the top level of the response.
+    Member_nonPublic nonPublic?;
     # Whether the response contains non-public profile data for the member
     boolean nonPublicAvailable?;
-    string fullName?;
-    string[] premiumFeatures?;
-    ("password"|"saml")[] loginTypes?;
-    TrelloID[] idPremOrgsAdmin?;
+    int[] products?;
     string url?;
-    MemberMarketingOptIn marketingOptIn?;
-    MemberPrefs prefs?;
-    string gravatarHash?;
-    decimal ixUpdate?;
-    string avatarHash?;
-    string? aaId?;
-    TrelloID idEnterprise?;
-    boolean isAaMastered?;
-    "normal"|"ghost" memberType?;
-    TrelloID[] idBoards?;
     string username?;
     "disconnected" status?;
-};
-
-public type EnterpriseLicensesRelatedEnterprises record {
-    string displayName?;
-    string name?;
-    decimal count?;
+    string? aaEmail?;
+    string? aaEnrolledDate?;
+    string? aaId?;
+    "gravatar"|"upload"|"none"|"atlassianAccount" avatarSource?;
+    string email?;
+    string gravatarHash?;
+    TrelloID[] idBoards?;
+    TrelloID[] idOrganizations?;
+    TrelloID[] idEnterprisesAdmin?;
+    LimitsObject limits?;
+    string[] loginTypes?;
+    Member_marketingOptIn marketingOptIn?;
+    Member_messagesDismissed[] messagesDismissed?;
+    string[] oneTimeMessagesDismissed?;
+    MemberPrefs prefs?;
+    string[] trophies?;
+    string uploadedAvatarHash?;
+    string uploadedAvatarUrl?;
+    string[] premiumFeatures?;
+    boolean isAaMastered?;
+    anydata? ixUpdate?;
+    TrelloID[]? idBoardsPinned?;
 };
 
 # Represents the Queries record for the operation: get-boards-id-boardstars
@@ -2401,34 +2477,30 @@ public type Value1OneOf1 string;
 
 public type IdMember1OneOf2 string;
 
-public type EmojiTrello record {
-    string[] shortNames?;
-    string tts?;
-    string? texts?;
-    string[] keywords?;
-    string native?;
-    string unified?;
+public type ClaimableOrganizations_organizations record {
     string name?;
-    string text?;
-    string shortName?;
-    string category?;
-    decimal sheetY?;
-    decimal sheetX?;
+    string displayName?;
+    decimal activeMembershipCount?;
+    TrelloID[] idActiveAdmins?;
+    decimal[] products?;
+    TrelloID id?;
+    string? logoUrl?;
+    # The date of the most recent activity on any of the boards in the workspace. If the workspace has no boards, or the boards have no activity, this value will be null.
+    string? dateLastActive?;
 };
-
-public type CardIdLabels Label|TrelloID;
 
 public type Channel "email";
 
 public type BoardBackground record {
-    TrelloID id?;
-};
-
-public type ActionDataCard record {
-    int idShort?;
-    string name?;
-    TrelloID id?;
-    string shortLink?;
+    string id?;
+    "default"|"premium"|"gradient"|"custom" 'type?;
+    boolean tile?;
+    "dark"|"light"|"unknown" brightness?;
+    string? color?;
+    string fullSizeUrl?;
+    BoardBackground_scaled[] scaled?;
+    string? bottomColor?;
+    string? topColor?;
 };
 
 # Represents the Queries record for the operation: get-search
@@ -2502,35 +2574,25 @@ public type GetMembersIdBoardbackgroundsIdbackgroundQueries record {
 };
 
 public type TokenPermission record {
-    boolean read?;
-    "board"|"member"|"organization"|"enterprise" modelType?;
     TrelloID|"*" idModel?;
+    "board"|"member"|"organization"|"enterprise"|"Board"|"Member"|"Organization"|"Enterprise" modelType?;
+    boolean read?;
     boolean write?;
 };
 
-public type Value PosStringOrNumber|TrelloID;
-
-public type EnterprisePrefs record {
-    boolean ssoOnly?;
-    string? mandatoryTransferDate?;
-    decimal? maxMembers?;
-    boolean autoJoinOrganizations?;
-    EnterprisePrefsSignup signup?;
-    string brandingColor?;
-    record {} notifications?;
+public type Member_messagesDismissed record {
+    string name?;
+    string count?;
+    string lastDismissed?;
+    TrelloID _id?;
 };
+
+public type Value PosStringOrNumber|TrelloID;
 
 # Represents the Queries record for the operation: post-organizations-id-logo
 public type PostOrganizationsIdLogoQueries record {
     # Image file for the logo
     record {byte[] fileContent; string fileName;} file?;
-};
-
-public type ActionDisplayEntitiesContextOn record {
-    boolean hideIfContext?;
-    TrelloID idContext?;
-    string translationKey?;
-    string 'type?;
 };
 
 # Represents the Queries record for the operation: get-cards-id-checkitem-idcheckitem
@@ -2547,9 +2609,12 @@ public type PutNotificationsIdQueries record {
 
 public type Memberships record {
     TrelloID id?;
+    TrelloID idMember?;
+    "admin"|"normal"|"observer" memberType?;
+    boolean unconfirmed?;
+    boolean deactivated?;
 };
 
-@constraint:String {pattern: re `^[0-9a-fA-F]{24}$`}
 public type TrelloID string;
 
 # Represents the Queries record for the operation: get-cards-id-membersvoted
@@ -2616,6 +2681,14 @@ public type CardsidValue record {
     string url?;
 };
 
+public type PendingOrganizations_transferability_newBillableMembers record {
+    TrelloID id?;
+    string fullName?;
+    string username?;
+    string initials?;
+    string avatarHash?;
+};
+
 # Represents the Queries record for the operation: put-boards-id-myPrefs-showsidebaractivity
 public type PutBoardsIdMyPrefsShowsidebaractivityQueries record {
     # Determines whether to show sidebar activity
@@ -2646,7 +2719,10 @@ public type PutMembersIdSavedsearchesIdsearchQueries record {
     string name?;
 };
 
-public type CardCheckItemStates CheckItemStatesOneOf1;
+public type Card_badges_attachmentsByType_trello record {
+    decimal board?;
+    decimal card?;
+};
 
 # Represents the Queries record for the operation: get-cards-id-actions
 public type GetCardsIdActionsQueries record {
@@ -2659,15 +2735,9 @@ public type GetCardsIdActionsQueries record {
 
 public type Pos1Pos1OneOf12 float;
 
-public type ActionLimitsReactionsPerAction record {
-    decimal warnAt?;
-    decimal disableAt?;
-    string status?;
-};
-
-public type CardBadgesAttachmentsByTypeTrello record {
-    decimal board?;
-    decimal card?;
+public type Member_marketingOptIn record {
+    boolean optedIn?;
+    string date?;
 };
 
 # Represents the Queries record for the operation: get-actions-id-membercreator
@@ -2676,10 +2746,29 @@ public type GetActionsIdMembercreatorQueries record {
     MemberFields fields?;
 };
 
+public type Board_labelNames record {
+    string green?;
+    string yellow?;
+    string orange?;
+    string red?;
+    string purple?;
+    string blue?;
+    string sky?;
+    string lime?;
+    string pink?;
+    string black?;
+};
+
 # Represents the Queries record for the operation: put-boards-id-myprefs-idemaillist
 public type PutBoardsIdMyprefsIdemaillistQueries record {
     # The id of an email list
     TrelloID value;
+};
+
+public type Enterprise_idp record {
+    boolean requestSigned?;
+    string? certificate?;
+    string? loginUrl?;
 };
 
 # Represents the Queries record for the operation: get-tokens-token-member
@@ -2691,7 +2780,7 @@ public type GetTokensTokenMemberQueries record {
 public type Pos2OneOf1 float;
 
 public type Emoji record {
-    EmojiTrello[] trello?;
+    Emoji_trello[] trello?;
 };
 
 public type BoardStars record {
@@ -2701,13 +2790,8 @@ public type BoardStars record {
 };
 
 public type ClaimableOrganizations record {
+    ClaimableOrganizations_organizations[] organizations?;
     decimal claimableCount?;
-    ClaimableOrganizationsOrganizations[] organizations?;
-};
-
-public type ActionDataList record {
-    string name?;
-    TrelloID id?;
 };
 
 # Represents the Queries record for the operation: get-boards-id-actions
@@ -2748,11 +2832,6 @@ public type GetCardsIdAttachmentsIdattachmentQueries record {
     InlineParameterItemsFields[] fields = ["id"];
 };
 
-public type MemberMarketingOptIn record {
-    string date?;
-    boolean optedIn?;
-};
-
 public type Pos3OneOf1 float;
 
 # Represents the Queries record for the operation: get-organizations-id-boards
@@ -2787,20 +2866,20 @@ public type NotificationsChannelSettingschannelBody record {
 };
 
 public type CustomSticker record {
-    CustomStickerScaled[] scaled?;
     TrelloID id?;
     string url?;
+    CustomSticker_scaled[] scaled?;
 };
 
 public type IdCustomFieldItemBody CardsidCardcustomFieldidCustomFielditemOneOf1|CardsidCardcustomFieldidCustomFielditemcardsidCardcustomFieldidCustomFielditemOneOf12;
 
 public type CustomField record {
-    CustomFieldDisplay display?;
     TrelloID id?;
-    "card"|"board"|"member" modelType?;
-    string fieldGroup?;
-    string 'type?;
     string idModel?;
+    "board"|"member"|"organization"|"enterprise"|"Board"|"Member"|"Organization"|"Enterprise" modelType?;
+    string fieldGroup?;
+    CustomField_display display?;
+    string 'type?;
 };
 
 public type IdMember IdMemberOneOf1|TrelloID;
@@ -2825,4 +2904,19 @@ public type IdMemberOneOf1 string;
 
 public type Plugin record {
     TrelloID id?;
+    string name?;
+    boolean 'public?;
+    string url?;
+    TrelloID idOrganizationOwner?;
+    string author?;
+    string[] capabilities?;
+    string? iframeConnectorUrl?;
+    string? privacyUrl?;
+    string? moderatedState?;
+    string? supportEmail?;
+    Plugin_icon icon?;
+    Plugin_listing listing?;
+    string[] tags?;
+    anydata? heroImageUrl?;
+    Plugin_usageBrackets usageBrackets?;
 };

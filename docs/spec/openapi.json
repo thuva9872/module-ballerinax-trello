@@ -112,7 +112,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Action"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -137,7 +144,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Action"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -149,7 +163,14 @@
         "operationId": "delete-actions-id",
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Action"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -515,7 +536,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Action"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -555,7 +583,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Emoji"
+                  }
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -576,7 +614,14 @@
         },
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Emoji"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -629,7 +674,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Emoji"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -641,7 +693,14 @@
         "operationId": "delete-actions-idaction-reactions-id",
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Emoji"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -692,7 +751,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ReactionsSummary"
+                  }
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -706,7 +775,14 @@
         "operationId": "applications-key-compliance",
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Plugin"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -745,7 +821,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Card"
+                  }
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -842,7 +928,10 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Memberships"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Memberships"
+                  }
                 }
               }
             }
@@ -1338,7 +1427,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Board"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -1414,7 +1510,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Board"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -1593,7 +1696,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Action"
+                  }
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -1669,7 +1782,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Checklist"
+                  }
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -1696,7 +1819,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Card"
+                  }
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -1743,7 +1876,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Card"
+                  }
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -1833,7 +1976,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Label"
+                  }
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -1880,7 +2033,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Label"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -2048,7 +2208,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TrelloList"
+                  }
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -2062,7 +2232,17 @@
         "operationId": "get-boards-id-members",
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Member"
+                  }
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -2114,7 +2294,17 @@
         },
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Member"
+                  }
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -2171,7 +2361,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Member"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -2183,7 +2380,14 @@
         "operationId": "boardsidmembersidmember",
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Member"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -2289,7 +2493,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Memberships"
+                  }
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -2331,7 +2545,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Board"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -2369,7 +2590,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Board"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -2406,7 +2634,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoardMyPrefs"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -2443,7 +2678,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoardMyPrefs"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -2480,7 +2722,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoardMyPrefs"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -2517,7 +2766,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoardMyPrefs"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -2781,7 +3037,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Board"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -2808,7 +3071,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Board"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -2835,7 +3105,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Board"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -2872,7 +3149,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Board"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -2899,7 +3183,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Board"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -2948,7 +3239,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Plugin"
+                }
+              }
+            }
           }
         },
         "deprecated": true
@@ -2999,7 +3297,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Plugin"
+                }
+              }
+            }
           }
         },
         "deprecated": true
@@ -3046,7 +3351,10 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Plugin"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Plugin"
+                  }
                 }
               }
             }
@@ -3751,7 +4059,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/TrelloList"
+                  "$ref": "#/components/schemas/Card"
                 }
               }
             }
@@ -3999,10 +4307,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/InlineResponseItems2002"
-                  }
+                  "$ref": "#/components/schemas/InlineResponseItems2002"
                 }
               }
             }
@@ -4055,10 +4360,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/InlineResponseItems2003"
-                  }
+                  "$ref": "#/components/schemas/InlineResponseItems2003"
                 }
               }
             }
@@ -4097,7 +4399,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Attachment"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -4160,7 +4469,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Board"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -4199,7 +4515,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CheckItemState"
+                  }
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -4291,7 +4617,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Checklist"
+                  }
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -4349,7 +4685,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Checklist"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -4377,7 +4720,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckItem"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -4474,7 +4824,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckItem"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -4486,7 +4843,14 @@
         "operationId": "delete-cards-id-checkitem-idcheckitem",
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckItem"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -4549,7 +4913,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrelloList"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -4588,7 +4959,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Member"
+                  }
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -4616,7 +4997,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Member"
+                  }
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -4641,7 +5032,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Member"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -4681,7 +5079,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PluginData"
+                  }
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -4720,7 +5128,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Sticker"
+                  }
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -4799,7 +5217,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sticker"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -4840,7 +5265,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sticker"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -4908,7 +5340,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sticker"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -4920,7 +5359,14 @@
         "operationId": "delete-cards-id-stickers-idsticker",
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sticker"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -4971,7 +5417,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Action"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -4983,7 +5436,14 @@
         "operationId": "delete-cards-id-actions-id-comments",
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Action"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -5054,7 +5514,14 @@
         },
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Card"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -5088,7 +5555,17 @@
         },
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CustomField"
+                  }
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -5208,7 +5685,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -5246,7 +5733,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Member"
+                  }
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -5295,7 +5792,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Label"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -5322,7 +5826,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Card"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -5360,7 +5871,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Label"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -5398,7 +5916,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Member"
+                  }
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -5436,7 +5964,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Member"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -5541,7 +6076,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Checklist"
+                  }
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -5603,7 +6148,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Checklist"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -5690,7 +6242,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Checklist"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -5726,7 +6285,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Checklist"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -5738,7 +6304,14 @@
         "operationId": "delete-checklists-id",
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Checklist"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -5765,7 +6338,14 @@
         "operationId": "get-checklists-id-field",
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Checklist"
+                }
+              }
+            }
           }
         }
       },
@@ -5789,7 +6369,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Checklist"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -5860,7 +6447,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Board"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -5887,7 +6481,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Card"
+                  }
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -5942,7 +6546,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CheckItem"
+                  }
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -6027,7 +6641,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckItem"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -6079,7 +6700,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckItem"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -6091,7 +6719,14 @@
         "operationId": "delete-checklists-id-checkitems-idcheckitem",
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckItem"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -6206,7 +6841,14 @@
         "operationId": "delete-customfields-id",
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomField"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -6233,7 +6875,17 @@
         "operationId": "post-customfields-id-options",
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CustomFieldOption"
+                  }
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -6245,7 +6897,14 @@
         "operationId": "get-customfields-id-options",
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomFieldOption"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -6272,7 +6931,14 @@
         "operationId": "get-customfields-options-idcustomfieldoption",
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomFieldOption"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -6284,7 +6950,14 @@
         "operationId": "delete-customfields-options-idcustomfieldoption",
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomFieldOption"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -6633,7 +7306,10 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/EnterpriseAdmin"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EnterpriseAdmin"
+                  }
                 }
               }
             }
@@ -7302,7 +7978,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Enterprise"
+                }
+              }
+            }
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
@@ -7537,7 +8220,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Token"
+                  }
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -7756,7 +8449,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Member"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -7794,7 +8494,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Member"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -7830,7 +8537,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Member"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -7868,7 +8582,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Organization"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -7909,7 +8630,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Organization"
+                  }
+                }
+              }
+            }
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
@@ -7953,7 +8684,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Label"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -7989,7 +8727,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Label"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -8001,7 +8746,14 @@
         "operationId": "delete-labels-id",
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Label"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -8067,7 +8819,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Label"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -8116,7 +8875,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Label"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -8220,7 +8986,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrelloList"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -8327,7 +9100,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Card"
+                  }
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -8376,7 +9159,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Card"
+                  }
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -8414,7 +9207,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrelloList"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -8452,7 +9252,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrelloList"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -8506,7 +9313,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrelloList"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -8544,7 +9358,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Action"
+                  }
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -8583,7 +9407,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Board"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -9366,7 +10197,14 @@
         "operationId": "delete-members-id-boardbackgrounds-idbackground",
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoardBackground"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -9417,7 +10255,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BoardStars"
+                  }
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -9520,7 +10368,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoardStars"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -9532,7 +10387,14 @@
         "operationId": "delete-members-id-boardstars-idstar",
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoardStars"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -9924,7 +10786,14 @@
         "operationId": "delete-members-id-customboardbackgrounds-idbackground",
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoardBackground"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -10222,7 +11091,14 @@
         "operationId": "delete-members-id-customstickers-idsticker",
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomSticker"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -10720,7 +11596,14 @@
         "operationId": "delete-members-id-savedsearches-idsearch",
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedSearch"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -10832,7 +11715,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Member"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -10870,7 +11760,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Member"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -11995,7 +12892,14 @@
         "operationId": "delete-organizations-id",
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Organization"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -12330,7 +13234,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Member"
+                  }
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -12652,7 +13566,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Member"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -12701,7 +13622,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Member"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -12772,7 +13700,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Organization"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -12810,7 +13745,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Member"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -12837,7 +13779,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Organization"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -12864,7 +13813,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Organization"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -12902,7 +13858,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tag"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -12940,7 +13903,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Member"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -13076,7 +14046,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Plugin"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -13418,10 +14395,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/InlineResponseItems20014"
-                  }
+                  "$ref": "#/components/schemas/InlineResponseItems20014"
                 }
               }
             }
@@ -13774,7 +14748,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Webhook"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -13786,7 +14767,14 @@
         "operationId": "delete-tokens-token-webhooks-idwebhook",
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Webhook"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -13837,7 +14825,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Token"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -14008,7 +15003,14 @@
         "operationId": "delete-webhooks-id",
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Webhook"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -14067,7 +15069,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Webhook"
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -14167,33 +15176,17 @@
       "Prefs": {
         "type": "object",
         "properties": {
-          "backgroundBrightness": {
+          "permissionLevel": {
             "type": "string",
-            "example": "dark"
-          },
-          "comments": {
-            "type": "string"
-          },
-          "backgroundTopColor": {
-            "type": "string",
-            "example": "#ffffff"
-          },
-          "canBeEnterprise": {
-            "type": "boolean"
+            "enum": [
+              "org",
+              "board",
+              "private",
+              "public"
+            ]
           },
           "hideVotes": {
             "type": "boolean"
-          },
-          "backgroundImage": {
-            "type": "string",
-            "format": "uri"
-          },
-          "canBeOrg": {
-            "type": "boolean"
-          },
-          "backgroundBottomColor": {
-            "type": "string",
-            "example": "#1e2e00"
           },
           "voting": {
             "type": "string",
@@ -14202,17 +15195,36 @@
               "enabled"
             ]
           },
+          "comments": {
+            "type": "string"
+          },
+          "invitations": {
+            "enum": [
+              "admins",
+              "members"
+            ]
+          },
+          "selfJoin": {
+            "type": "boolean"
+          },
+          "cardCovers": {
+            "type": "boolean"
+          },
+          "isTemplate": {
+            "type": "boolean"
+          },
+          "cardAging": {
+            "$ref": "#/components/schemas/CardAging"
+          },
           "calendarFeedEnabled": {
             "type": "boolean"
           },
-          "backgroundTile": {
-            "type": "boolean"
+          "background": {
+            "$ref": "#/components/schemas/TrelloID"
           },
-          "canBePublic": {
-            "type": "boolean"
-          },
-          "canBePrivate": {
-            "type": "boolean"
+          "backgroundImage": {
+            "type": "string",
+            "format": "uri"
           },
           "backgroundImageScaled": {
             "type": "array",
@@ -14220,36 +15232,34 @@
               "$ref": "#/components/schemas/ImageDescriptor"
             }
           },
-          "permissionLevel": {
-            "type": "string",
-            "enum": [
-              "org",
-              "board"
-            ]
+          "backgroundTile": {
+            "type": "boolean"
           },
-          "cardAging": {
-            "$ref": "#/components/schemas/CardAging"
+          "backgroundBrightness": {
+            "type": "string",
+            "example": "dark"
+          },
+          "backgroundBottomColor": {
+            "type": "string",
+            "example": "#1e2e00"
+          },
+          "backgroundTopColor": {
+            "type": "string",
+            "example": "#ffffff"
+          },
+          "canBePublic": {
+            "type": "boolean"
+          },
+          "canBeEnterprise": {
+            "type": "boolean"
+          },
+          "canBeOrg": {
+            "type": "boolean"
+          },
+          "canBePrivate": {
+            "type": "boolean"
           },
           "canInvite": {
-            "type": "boolean"
-          },
-          "invitations": {
-            "type": "string",
-            "enum": [
-              "admins",
-              "members"
-            ]
-          },
-          "isTemplate": {
-            "type": "boolean"
-          },
-          "background": {
-            "$ref": "#/components/schemas/TrelloID"
-          },
-          "cardCovers": {
-            "type": "boolean"
-          },
-          "selfJoin": {
             "type": "boolean"
           }
         }
@@ -14447,19 +15457,19 @@
       "SavedSearch": {
         "type": "object",
         "properties": {
-          "pos": {
-            "$ref": "#/components/schemas/PosStringOrNumber"
-          },
-          "query": {
-            "type": "string",
-            "example": "@me"
+          "id": {
+            "$ref": "#/components/schemas/TrelloID"
           },
           "name": {
             "type": "string",
             "example": "My Cards"
           },
-          "id": {
-            "$ref": "#/components/schemas/TrelloID"
+          "query": {
+            "type": "string",
+            "example": "@me"
+          },
+          "pos": {
+            "$ref": "#/components/schemas/posStringOrNumber"
           }
         }
       },
@@ -14486,26 +15496,36 @@
       "PendingOrganizations": {
         "type": "object",
         "properties": {
+          "id": {
+            "$ref": "#/components/schemas/TrelloID"
+          },
+          "idMember": {
+            "$ref": "#/components/schemas/TrelloID"
+          },
+          "memberRequestor": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/components/schemas/TrelloID"
+              },
+              "fullName": {
+                "type": "string",
+                "example": "Bob Loblaw (Trello)"
+              }
+            }
+          },
           "date": {
             "type": "string",
-            "format": "date"
+            "format": "date",
+            "example": "2018-10-17T19:10:14.808Z"
           },
           "displayName": {
             "type": "string",
             "example": "Organization Name"
           },
-          "idMember": {
-            "$ref": "#/components/schemas/TrelloID"
-          },
           "membershipCount": {
             "type": "number",
             "example": 2
-          },
-          "id": {
-            "$ref": "#/components/schemas/TrelloID"
-          },
-          "memberRequestor": {
-            "$ref": "#/components/schemas/PendingOrganizationsMemberRequestor"
           },
           "logoUrl": {
             "type": "string",
@@ -14513,7 +15533,67 @@
             "example": null
           },
           "transferability": {
-            "$ref": "#/components/schemas/PendingOrganizationsTransferability"
+            "type": "object",
+            "properties": {
+              "transferrable": {
+                "type": "boolean",
+                "example": true
+              },
+              "newBillableMembers": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "$ref": "#/components/schemas/TrelloID"
+                    },
+                    "fullName": {
+                      "type": "string",
+                      "example": "Bob Loblaw"
+                    },
+                    "username": {
+                      "type": "string",
+                      "example": "bobloblaw"
+                    },
+                    "initials": {
+                      "type": "string",
+                      "example": "BL"
+                    },
+                    "avatarHash": {
+                      "type": "string",
+                      "example": "fc8faaaee46666a4eb8b626c08933e16"
+                    }
+                  }
+                }
+              },
+              "restrictedMembers": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "$ref": "#/components/schemas/TrelloID"
+                    },
+                    "fullName": {
+                      "type": "string",
+                      "example": "Bob Loblaw"
+                    },
+                    "username": {
+                      "type": "string",
+                      "example": "bobloblaw"
+                    },
+                    "initials": {
+                      "type": "string",
+                      "example": "BL"
+                    },
+                    "avatarHash": {
+                      "type": "string",
+                      "example": "fc8faaaee46666a4eb8b626c08933e16"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       },
@@ -14562,6 +15642,7 @@
         }
       },
       "Notification": {
+        "type": "object",
         "properties": {
           "id": {
             "type": "string",
@@ -14573,10 +15654,10 @@
           },
           "type": {
             "type": "string",
-            "example": "cardDueSoon",
             "enum": [
               "cardDueSoon"
-            ]
+            ],
+            "example": "cardDueSoon"
           },
           "date": {
             "type": "string",
@@ -14597,17 +15678,31 @@
             "$ref": "#/components/schemas/Board"
           },
           "idMemberCreator": {
-            "$ref": "#/components/schemas/TrelloID"
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TrelloID"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "idAction": {
-            "$ref": "#/components/schemas/TrelloID"
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TrelloID"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "reactions": {
             "type": "array",
-            "example": [],
             "items": {
               "type": "object"
-            }
+            },
+            "example": []
           }
         }
       },
@@ -14973,60 +16068,52 @@
       "Label": {
         "type": "object",
         "properties": {
+          "id": {
+            "$ref": "#/components/schemas/TrelloID"
+          },
           "idBoard": {
             "$ref": "#/components/schemas/TrelloID"
           },
+          "name": {
+            "type": "string",
+            "description": "The name displayed for the label.",
+            "example": "Overdue",
+            "nullable": true,
+            "minLength": 0,
+            "maxLength": 16384
+          },
           "color": {
             "$ref": "#/components/schemas/Color"
-          },
-          "name": {
-            "maxLength": 16384,
-            "minLength": 0,
-            "type": "string",
-            "description": "The name displayed for the label",
-            "nullable": true,
-            "example": "Overdue"
-          },
-          "id": {
-            "$ref": "#/components/schemas/TrelloID"
           }
         }
       },
       "Attachment": {
         "type": "object",
         "properties": {
-          "date": {
-            "type": "string",
-            "format": "date"
-          },
-          "edgeColor": {
-            "$ref": "#/components/schemas/Color"
-          },
-          "pos": {
-            "type": "number",
-            "format": "float",
-            "example": 1638
+          "id": {
+            "$ref": "#/components/schemas/TrelloID"
           },
           "bytes": {
             "type": "string",
-            "nullable": true,
-            "example": null
+            "example": null,
+            "nullable": true
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "example": "2018-10-17T19:10:14.808Z"
+          },
+          "edgeColor": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Color"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "idMember": {
-            "$ref": "#/components/schemas/TrelloID"
-          },
-          "name": {
-            "type": "string",
-            "example": "Deprecation Extension Notice"
-          },
-          "previews": {
-            "type": "array",
-            "example": [],
-            "items": {
-              "type": "string"
-            }
-          },
-          "id": {
             "$ref": "#/components/schemas/TrelloID"
           },
           "isUpload": {
@@ -15037,10 +16124,26 @@
             "type": "string",
             "example": ""
           },
+          "name": {
+            "type": "string",
+            "example": "Deprecation Extension Notice"
+          },
+          "previews": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": []
+          },
           "url": {
             "type": "string",
             "format": "url",
             "example": "https://admin.typeform.com/form/RzExEM/share#/link"
+          },
+          "pos": {
+            "type": "number",
+            "format": "float",
+            "example": 1638
           }
         }
       },
@@ -15073,23 +16176,34 @@
           "id": {
             "$ref": "#/components/schemas/TrelloID"
           },
-          "modelType": {
-            "type": "string",
-            "example": "card",
-            "enum": [
-              "card",
-              "board",
-              "member"
-            ]
-          },
           "value": {
-            "$ref": "#/components/schemas/CustomFieldItemsValue"
+            "type": "object",
+            "properties": {
+              "checked": {
+                "type": "string",
+                "example": "true"
+              }
+            }
           },
           "idCustomField": {
             "$ref": "#/components/schemas/TrelloID"
           },
           "idModel": {
             "$ref": "#/components/schemas/TrelloID"
+          },
+          "modelType": {
+            "type": "string",
+            "enum": [
+              "board",
+              "member",
+              "organization",
+              "enterprise",
+              "Board",
+              "Member",
+              "Organization",
+              "Enterprise"
+            ],
+            "example": "card"
           }
         }
       },
@@ -15126,20 +16240,20 @@
         "type": "object",
         "properties": {
           "width": {
+            "description": "The width of the image.",
             "type": "integer",
-            "description": "The width of the image",
             "example": 100
           },
-          "url": {
-            "type": "string",
-            "description": "The URL of the image",
-            "format": "url",
-            "example": "https://trello-backgrounds.s3.amazonaws.com/SharedBackground/100x64/abc/photo-123.jpg"
-          },
           "height": {
+            "description": "The height of the image.",
             "type": "integer",
-            "description": "The height of the image",
             "example": 64
+          },
+          "url": {
+            "description": "The URL of the image.",
+            "format": "url",
+            "type": "string",
+            "example": "https://trello-backgrounds.s3.amazonaws.com/SharedBackground/100x64/abc/photo-123.jpg"
           }
         }
       },
@@ -15276,32 +16390,253 @@
       "Action": {
         "type": "object",
         "properties": {
-          "date": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2020-03-09T19:41:51.396Z"
-          },
-          "data": {
-            "$ref": "#/components/schemas/ActionData"
-          },
-          "display": {
-            "$ref": "#/components/schemas/ActionDisplay"
-          },
-          "memberCreator": {
-            "$ref": "#/components/schemas/ActionMemberCreator"
-          },
           "id": {
             "$ref": "#/components/schemas/TrelloID"
+          },
+          "idMemberCreator": {
+            "$ref": "#/components/schemas/TrelloID"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string",
+                "example": "Can never go wrong with bowie"
+              },
+              "card": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "$ref": "#/components/schemas/TrelloID"
+                  },
+                  "name": {
+                    "type": "string",
+                    "example": "Bowie"
+                  },
+                  "idShort": {
+                    "type": "integer",
+                    "example": 7
+                  },
+                  "shortLink": {
+                    "type": "string",
+                    "example": "3CsPkqOF"
+                  }
+                }
+              },
+              "board": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "$ref": "#/components/schemas/TrelloID"
+                  },
+                  "name": {
+                    "type": "string",
+                    "example": "Mullets"
+                  },
+                  "shortLink": {
+                    "type": "string",
+                    "example": "3CsPkqOF"
+                  }
+                }
+              },
+              "list": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "$ref": "#/components/schemas/TrelloID"
+                  },
+                  "name": {
+                    "type": "string",
+                    "example": "Amazing"
+                  }
+                }
+              }
+            }
           },
           "type": {
             "type": "string",
             "example": "commentCard"
           },
-          "idMemberCreator": {
-            "$ref": "#/components/schemas/TrelloID"
+          "date": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2020-03-09T19:41:51.396Z"
           },
           "limits": {
-            "$ref": "#/components/schemas/ActionLimits"
+            "type": "object",
+            "properties": {
+              "reactions": {
+                "type": "object",
+                "properties": {
+                  "perAction": {
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "type": "string",
+                        "example": "ok"
+                      },
+                      "disableAt": {
+                        "type": "number",
+                        "example": 1000
+                      },
+                      "warnAt": {
+                        "type": "number",
+                        "example": 900
+                      }
+                    }
+                  },
+                  "uniquePerAction": {
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "type": "string",
+                        "example": "ok"
+                      },
+                      "disableAt": {
+                        "type": "number",
+                        "example": 1000
+                      },
+                      "warnAt": {
+                        "type": "number",
+                        "example": 900
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "display": {
+            "type": "object",
+            "properties": {
+              "translationKey": {
+                "type": "string",
+                "example": "action_comment_on_card"
+              },
+              "entities": {
+                "type": "object",
+                "properties": {
+                  "contextOn": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "example": "translatable"
+                      },
+                      "translationKey": {
+                        "type": "string",
+                        "example": "action_on"
+                      },
+                      "hideIfContext": {
+                        "type": "boolean"
+                      },
+                      "idContext": {
+                        "$ref": "#/components/schemas/TrelloID"
+                      }
+                    }
+                  },
+                  "card": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "example": "card"
+                      },
+                      "hideIfContext": {
+                        "type": "boolean"
+                      },
+                      "id": {
+                        "$ref": "#/components/schemas/TrelloID"
+                      },
+                      "shortLink": {
+                        "type": "string",
+                        "example": "3CsPkqOF"
+                      },
+                      "text": {
+                        "type": "string",
+                        "example": "Bowie"
+                      }
+                    }
+                  },
+                  "comment": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "example": "comment"
+                      },
+                      "text": {
+                        "type": "string",
+                        "example": "Can never go wrong with bowie"
+                      }
+                    }
+                  },
+                  "memberCreator": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "example": "member"
+                      },
+                      "id": {
+                        "$ref": "#/components/schemas/TrelloID"
+                      },
+                      "username": {
+                        "type": "string",
+                        "example": "bobloblaw"
+                      },
+                      "text": {
+                        "type": "string",
+                        "example": "Bob Loblaw (World)"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "memberCreator": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/components/schemas/TrelloID"
+              },
+              "activityBlocked": {
+                "type": "boolean",
+                "example": false
+              },
+              "avatarHash": {
+                "type": "string",
+                "example": "db2adf80c2e6c26b76e1f10400eb4c45"
+              },
+              "avatarUrl": {
+                "type": "string",
+                "format": "url",
+                "example": "https://trello-members.s3.amazonaws.com/5b02e7f4e1facdc393169f9d/db2adf80c2e6c26b76e1f10400eb4c45"
+              },
+              "fullName": {
+                "type": "string",
+                "example": "Bob Loblaw (Trello)"
+              },
+              "idMemberReferrer": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/TrelloID"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "initials": {
+                "type": "string",
+                "example": "BL"
+              },
+              "username": {
+                "type": "string",
+                "example": "bobloblaw"
+              }
+            }
           }
         }
       },
@@ -15359,7 +16694,6 @@
       },
       "CardFields": {
         "type": "string",
-        "description": "The fields on a Card",
         "enum": [
           "id",
           "address",
@@ -15394,7 +16728,8 @@
           "url",
           "cover",
           "isTemplate"
-        ]
+        ],
+        "description": "The fields on a Card."
       },
       "ActionMemberCreator": {
         "type": "object",
@@ -15588,25 +16923,78 @@
       "EnterpriseAuditLog": {
         "type": "object",
         "properties": {
-          "date": {
-            "type": "string",
-            "format": "date"
-          },
-          "organization": {
-            "$ref": "#/components/schemas/EnterpriseAuditLogOrganization"
-          },
-          "memberCreator": {
-            "$ref": "#/components/schemas/EnterpriseAuditLogMemberCreator"
-          },
-          "member": {
-            "$ref": "#/components/schemas/EnterpriseAuditLogMember"
+          "idAction": {
+            "$ref": "#/components/schemas/TrelloID"
           },
           "type": {
             "type": "string",
             "example": "addOrganizationToEnterprise"
           },
-          "idAction": {
-            "$ref": "#/components/schemas/TrelloID"
+          "date": {
+            "type": "string",
+            "format": "date",
+            "example": "2018-04-26T17:03:25.155Z"
+          },
+          "memberCreator": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/components/schemas/TrelloID"
+              },
+              "username": {
+                "type": "string",
+                "example": "bobloblaw"
+              },
+              "fullName": {
+                "type": "string",
+                "example": "Bob Loblaw (Trello)"
+              }
+            }
+          },
+          "organization": {
+            "type": "object",
+            "properties": {
+              "enterpriseJoinRequest": {
+                "type": "object",
+                "nullable": true,
+                "properties": {
+                  "idEnterprise": {
+                    "$ref": "#/components/schemas/TrelloID"
+                  },
+                  "idMember": {
+                    "$ref": "#/components/schemas/TrelloID"
+                  },
+                  "date": {
+                    "type": "string",
+                    "format": "date",
+                    "example": "2018-04-26T17:03:25.155Z"
+                  }
+                }
+              },
+              "id": {
+                "$ref": "#/components/schemas/TrelloID"
+              },
+              "name": {
+                "type": "string",
+                "example": "organization name"
+              }
+            }
+          },
+          "member": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/components/schemas/TrelloID"
+              },
+              "username": {
+                "type": "string",
+                "example": "bentleycook"
+              },
+              "fullName": {
+                "type": "string",
+                "example": "Bentley Cook"
+              }
+            }
           }
         }
       },
@@ -15722,38 +17110,91 @@
       "MemberPrefs": {
         "type": "object",
         "properties": {
-          "colorBlind": {
-            "type": "boolean",
-            "example": true
+          "timezoneInfo": {
+            "type": "object",
+            "properties": {
+              "offsetCurrent": {
+                "type": "integer",
+                "example": 360
+              },
+              "timezoneCurrent": {
+                "type": "string",
+                "example": "CST"
+              },
+              "offsetNext": {
+                "type": "integer",
+                "example": 300
+              },
+              "dateNext": {
+                "type": "string",
+                "format": "date",
+                "example": "2020-03-08T08:00:00.000Z"
+              },
+              "timezoneNext": {
+                "type": "string",
+                "example": "CDT"
+              }
+            }
           },
-          "twoFactor": {
-            "$ref": "#/components/schemas/MemberPrefsTwoFactor"
-          },
-          "minutesBetweenSummaries": {
-            "type": "integer",
-            "example": 60
-          },
-          "timezone": {
-            "type": "string",
-            "example": "America/Chicago"
+          "privacy": {
+            "type": "object",
+            "properties": {
+              "fullName": {
+                "type": "string",
+                "enum": [
+                  "public",
+                  "private",
+                  "collaborator"
+                ],
+                "example": "public"
+              },
+              "avatar": {
+                "type": "string",
+                "enum": [
+                  "public",
+                  "private",
+                  "collaborator"
+                ],
+                "example": "public"
+              }
+            }
           },
           "sendSummaries": {
             "type": "boolean",
             "example": true
           },
+          "minutesBetweenSummaries": {
+            "type": "integer",
+            "example": 60
+          },
           "minutesBeforeDeadlineToNotify": {
             "type": "integer",
             "example": 1440
           },
-          "privacy": {
-            "$ref": "#/components/schemas/MemberPrefsPrivacy"
-          },
-          "timezoneInfo": {
-            "$ref": "#/components/schemas/MemberPrefsTimezoneInfo"
+          "colorBlind": {
+            "type": "boolean",
+            "example": true
           },
           "locale": {
             "type": "string",
             "example": "en-AU"
+          },
+          "timezone": {
+            "type": "string",
+            "example": "America/Chicago"
+          },
+          "twoFactor": {
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "type": "boolean",
+                "example": true
+              },
+              "needsNewBackups": {
+                "type": "boolean",
+                "example": false
+              }
+            }
           }
         }
       },
@@ -15797,94 +17238,50 @@
           }
         }
       },
+      "BoardMyPrefs": {
+        "type": "object",
+        "properties": {
+          "showSidebar": {
+            "type": "boolean"
+          },
+          "showSidebarMembers": {
+            "type": "boolean"
+          },
+          "showSidebarBoardActions": {
+            "type": "boolean"
+          },
+          "showSidebarActivity": {
+            "type": "boolean"
+          },
+          "idEmailList": {
+            "type": "string",
+            "nullable": true
+          },
+          "emailPosition": {
+            "type": "string"
+          }
+        }
+      },
       "Board": {
+        "type": "object",
         "required": [
           "id"
         ],
-        "type": "object",
         "properties": {
-          "descData": {
-            "type": "string",
-            "nullable": true
-          },
-          "idTags": {
-            "type": "string"
-          },
-          "pinned": {
-            "type": "boolean",
-            "example": false
-          },
-          "labelNames": {
-            "$ref": "#/components/schemas/BoardLabelNames"
-          },
-          "shortUrl": {
-            "type": "string",
-            "format": "url",
-            "example": "https://trello.com/b/dQHqCohZ"
-          },
-          "dateLastActivity": {
-            "type": "string",
-            "format": "date"
-          },
-          "datePluginDisable": {
-            "type": "string",
-            "format": "date",
-            "nullable": true
-          },
-          "shortLink": {
-            "type": "string"
-          },
-          "memberships": {
-            "type": "string"
-          },
-          "creationMethod": {
-            "type": "string",
-            "nullable": true
-          },
-          "subscribed": {
-            "type": "boolean"
-          },
-          "starred": {
-            "type": "boolean"
-          },
-          "idOrganization": {
-            "$ref": "#/components/schemas/TrelloID"
-          },
-          "dateLastView": {
-            "type": "string",
-            "format": "date"
-          },
           "id": {
             "$ref": "#/components/schemas/TrelloID"
           },
-          "limits": {
-            "$ref": "#/components/schemas/Limits"
-          },
-          "powerUps": {
-            "type": "string"
-          },
-          "templateGallery": {
-            "type": "string",
-            "nullable": true
-          },
-          "url": {
-            "type": "string",
-            "format": "url",
-            "example": "https://trello.com/b/dQHqCohZ/trello-platform-changelog"
-          },
-          "prefs": {
-            "$ref": "#/components/schemas/Prefs"
-          },
-          "enterpriseOwned": {
-            "type": "boolean"
-          },
-          "ixUpdate": {
-            "type": "integer"
-          },
           "name": {
             "type": "string",
-            "description": "The name of the board",
+            "description": "The name of the board.",
             "example": "Trello Platform Changes"
+          },
+          "desc": {
+            "type": "string",
+            "example": "Track changes to Trello's Platform on this board."
+          },
+          "descData": {
+            "nullable": true
           },
           "closed": {
             "type": "boolean",
@@ -15893,9 +17290,116 @@
           "idMemberCreator": {
             "$ref": "#/components/schemas/TrelloID"
           },
-          "desc": {
+          "idOrganization": {
+            "$ref": "#/components/schemas/TrelloID"
+          },
+          "pinned": {
+            "type": "boolean",
+            "example": false
+          },
+          "url": {
             "type": "string",
-            "example": "Track changes to Trello's Platform on this board."
+            "format": "url",
+            "example": "https://trello.com/b/dQHqCohZ/trello-platform-changelog"
+          },
+          "shortUrl": {
+            "type": "string",
+            "format": "url",
+            "example": "https://trello.com/b/dQHqCohZ"
+          },
+          "prefs": {
+            "$ref": "#/components/schemas/Prefs"
+          },
+          "labelNames": {
+            "type": "object",
+            "properties": {
+              "green": {
+                "type": "string",
+                "example": "Addition"
+              },
+              "yellow": {
+                "type": "string",
+                "example": "Update"
+              },
+              "orange": {
+                "type": "string",
+                "example": "Deprecation"
+              },
+              "red": {
+                "type": "string",
+                "example": "Deletion"
+              },
+              "purple": {
+                "type": "string",
+                "example": "Power-Ups"
+              },
+              "blue": {
+                "type": "string",
+                "example": "News"
+              },
+              "sky": {
+                "type": "string",
+                "example": "Announcement"
+              },
+              "lime": {
+                "type": "string",
+                "example": "Delight"
+              },
+              "pink": {
+                "type": "string",
+                "example": "REST API"
+              },
+              "black": {
+                "type": "string",
+                "example": "Capabilties"
+              }
+            }
+          },
+          "limits": {
+            "$ref": "#/components/schemas/Limits"
+          },
+          "starred": {
+            "type": "boolean"
+          },
+          "memberships": {},
+          "shortLink": {
+            "type": "string"
+          },
+          "subscribed": {
+            "type": "boolean"
+          },
+          "powerUps": {},
+          "dateLastActivity": {
+            "type": "string",
+            "format": "date"
+          },
+          "dateLastView": {
+            "type": "string",
+            "format": "date"
+          },
+          "idTags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "datePluginDisable": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "creationMethod": {
+            "nullable": true
+          },
+          "ixUpdate": {
+            "nullable": true
+          },
+          "templateGallery": {
+            "type": "string",
+            "nullable": true
+          },
+          "enterpriseOwned": {
+            "type": "boolean"
           }
         }
       },
@@ -15909,14 +17413,11 @@
       "Membership": {
         "type": "object",
         "properties": {
-          "licensed": {
-            "type": "boolean"
-          },
           "managed": {
             "type": "boolean"
           },
-          "member": {
-            "$ref": "#/components/schemas/MembershipMember"
+          "licensed": {
+            "type": "boolean"
           },
           "admin": {
             "type": "boolean"
@@ -15926,6 +17427,49 @@
           },
           "collaborator": {
             "type": "boolean"
+          },
+          "member": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "fullname": {
+                "type": "string"
+              },
+              "username": {
+                "type": "string"
+              },
+              "dateLastImpression": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string"
+              },
+              "initials": {
+                "type": "string"
+              },
+              "avatarURL": {
+                "type": "string"
+              },
+              "memberType": {
+                "type": "string"
+              },
+              "confirmed": {
+                "type": "boolean"
+              }
+            },
+            "example": {
+              "id": "646e92a0a016198d3cf81e8a",
+              "fullname": "Lex Math",
+              "username": "amath",
+              "dateLastImpression": "2023-05-24T22:41:36.406Z",
+              "email": "amath@trello.com",
+              "initials": "AM",
+              "avatarURL": "trello.com/avatarURL",
+              "memberType": "Admin",
+              "confirmed": true
+            }
           }
         }
       },
@@ -15944,30 +17488,32 @@
         ]
       },
       "InlineResponseItems20014": {
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/Member"
+        "type": "object",
+        "properties": {
+          "options": {
+            "type": "object"
           },
-          {
-            "$ref": "#/components/schemas/Card"
+          "boards": {
+            "type": "array",
+            "items": {}
           },
-          {
-            "$ref": "#/components/schemas/Board"
+          "cards": {
+            "type": "array",
+            "items": {}
           },
-          {
-            "$ref": "#/components/schemas/Organization"
+          "organizations": {
+            "type": "array",
+            "items": {}
+          },
+          "members": {
+            "type": "array",
+            "items": {}
           }
-        ]
+        }
       },
       "TransferrableOrganization": {
         "type": "object",
         "properties": {
-          "restrictedMembers": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PendingOrganizationsTransferabilityNewBillableMembers"
-            }
-          },
           "transferrable": {
             "type": "boolean",
             "example": true
@@ -15975,7 +17521,55 @@
           "newBillableMembers": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/PendingOrganizationsTransferabilityNewBillableMembers"
+              "type": "object",
+              "properties": {
+                "id": {
+                  "$ref": "#/components/schemas/TrelloID"
+                },
+                "fullName": {
+                  "type": "string",
+                  "example": "Bob Loblaw"
+                },
+                "username": {
+                  "type": "string",
+                  "example": "bobloblaw"
+                },
+                "initials": {
+                  "type": "string",
+                  "example": "BL"
+                },
+                "avatarHash": {
+                  "type": "string",
+                  "example": "fc8faaaee46666a4eb8b626c08933e16"
+                }
+              }
+            }
+          },
+          "restrictedMembers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "$ref": "#/components/schemas/TrelloID"
+                },
+                "fullName": {
+                  "type": "string",
+                  "example": "Bob Loblaw"
+                },
+                "username": {
+                  "type": "string",
+                  "example": "bobloblaw"
+                },
+                "initials": {
+                  "type": "string",
+                  "example": "BL"
+                },
+                "avatarHash": {
+                  "type": "string",
+                  "example": "fc8faaaee46666a4eb8b626c08933e16"
+                }
+              }
             }
           }
         }
@@ -16017,6 +17611,7 @@
       "AttachmentFields": {
         "type": "string",
         "enum": [
+          "all",
           "id",
           "bytes",
           "date",
@@ -16086,136 +17681,312 @@
       "Card": {
         "type": "object",
         "properties": {
-          "descData": {
-            "$ref": "#/components/schemas/CardDescData"
+          "id": {
+            "$ref": "#/components/schemas/TrelloID"
           },
-          "idLabels": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/CardIdLabels"
+          "address": {
+            "type": "string",
+            "nullable": true
+          },
+          "badges": {
+            "type": "object",
+            "properties": {
+              "attachmentsByType": {
+                "type": "object",
+                "properties": {
+                  "trello": {
+                    "type": "object",
+                    "properties": {
+                      "board": {
+                        "type": "number"
+                      },
+                      "card": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                }
+              },
+              "location": {
+                "type": "boolean"
+              },
+              "votes": {
+                "type": "integer"
+              },
+              "viewingMemberVoted": {
+                "type": "boolean",
+                "example": false
+              },
+              "subscribed": {
+                "type": "boolean",
+                "example": false
+              },
+              "fogbugz": {
+                "type": "string"
+              },
+              "checkItems": {
+                "type": "integer",
+                "example": 0
+              },
+              "checkItemsChecked": {
+                "type": "integer",
+                "example": 0
+              },
+              "comments": {
+                "type": "integer",
+                "example": 0
+              },
+              "attachments": {
+                "type": "integer",
+                "example": 0
+              },
+              "description": {
+                "type": "boolean"
+              },
+              "due": {
+                "type": "string",
+                "format": "date",
+                "nullable": true
+              },
+              "start": {
+                "type": "string",
+                "format": "date",
+                "nullable": true
+              },
+              "dueComplete": {
+                "type": "boolean"
+              }
             }
           },
-          "shortUrl": {
+          "cardRole": {
             "type": "string",
-            "format": "url",
-            "example": "https://trello.com/c/H0TZyzbK"
+            "enum": [
+              "separator",
+              "board",
+              "mirror",
+              "link"
+            ],
+            "example": "mirror",
+            "nullable": true
+          },
+          "checkItemStates": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "closed": {
+            "type": "boolean"
+          },
+          "coordinates": {
+            "type": "string",
+            "nullable": true
+          },
+          "creationMethod": {
+            "type": "string",
+            "nullable": true
           },
           "dateLastActivity": {
             "type": "string",
             "format": "date-time",
             "example": "2019-09-16T16:19:17.156Z"
           },
-          "idList": {
-            "$ref": "#/components/schemas/TrelloID"
+          "desc": {
+            "type": "string",
+            "example": "\ud83d\udc4bHey there,\n\nTrello's Platform team uses this board to keep developers up-to-date."
           },
-          "idMembersVoted": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/InlineParameterItemsIdLabels"
+          "descData": {
+            "type": "object",
+            "properties": {
+              "emoji": {
+                "type": "object"
+              }
             }
-          },
-          "shortLink": {
-            "type": "string",
-            "example": "H0TZyzbK"
-          },
-          "creationMethod": {
-            "type": "string",
-            "nullable": true
-          },
-          "cover": {
-            "$ref": "#/components/schemas/CardCover"
-          },
-          "dueReminder": {
-            "type": "string",
-            "nullable": true
-          },
-          "subscribed": {
-            "type": "boolean",
-            "example": false
-          },
-          "pos": {
-            "type": "number",
-            "format": "float",
-            "example": 65535
-          },
-          "idChecklists": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/CardIdChecklists"
-            }
-          },
-          "id": {
-            "$ref": "#/components/schemas/TrelloID"
-          },
-          "limits": {
-            "$ref": "#/components/schemas/Limits"
-          },
-          "address": {
-            "type": "string",
-            "nullable": true
-          },
-          "idBoard": {
-            "$ref": "#/components/schemas/TrelloID"
-          },
-          "locationName": {
-            "type": "string",
-            "nullable": true
-          },
-          "coordinates": {
-            "type": "string",
-            "nullable": true
-          },
-          "checkItemStates": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/CardCheckItemStates"
-            }
-          },
-          "url": {
-            "type": "string",
-            "format": "url",
-            "example": "https://trello.com/c/H0TZyzbK/4-%F0%9F%91%8B-what-why-how"
-          },
-          "labels": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/InlineParameterItemsIdLabels"
-            }
-          },
-          "badges": {
-            "$ref": "#/components/schemas/CardBadges"
-          },
-          "idMembers": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/InlineParameterItemsIdLabels"
-            }
-          },
-          "idShort": {
-            "type": "integer"
           },
           "due": {
             "type": "string",
             "format": "date",
             "nullable": true
           },
-          "idAttachmentCover": {
+          "dueReminder": {
+            "type": "string",
+            "nullable": true
+          },
+          "idBoard": {
             "$ref": "#/components/schemas/TrelloID"
           },
-          "name": {
-            "type": "string",
-            "example": "👋 What? Why? How?"
+          "idChecklists": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Checklist"
+                },
+                {
+                  "$ref": "#/components/schemas/TrelloID"
+                }
+              ]
+            }
           },
-          "closed": {
-            "type": "boolean"
+          "idLabels": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Label"
+                },
+                {
+                  "$ref": "#/components/schemas/TrelloID"
+                }
+              ]
+            }
+          },
+          "idList": {
+            "$ref": "#/components/schemas/TrelloID"
+          },
+          "idMembers": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/TrelloID"
+                }
+              ]
+            }
+          },
+          "idMembersVoted": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/TrelloID"
+                }
+              ]
+            }
+          },
+          "idShort": {
+            "type": "integer"
+          },
+          "idAttachmentCover": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TrelloID"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Label"
+                },
+                {
+                  "$ref": "#/components/schemas/TrelloID"
+                }
+              ]
+            }
+          },
+          "limits": {
+            "$ref": "#/components/schemas/Limits"
+          },
+          "locationName": {
+            "type": "string",
+            "nullable": true
           },
           "manualCoverAttachment": {
             "type": "boolean",
             "example": false
           },
-          "desc": {
+          "mirrorSourceId": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TrelloID"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
             "type": "string",
-            "example": "👋Hey there,\n\nTrello's Platform team uses this board to keep developers up-to-date."
+            "example": "\ud83d\udc4b What? Why? How?"
+          },
+          "pos": {
+            "type": "number",
+            "format": "float",
+            "example": 65535
+          },
+          "shortLink": {
+            "type": "string",
+            "example": "H0TZyzbK"
+          },
+          "shortUrl": {
+            "type": "string",
+            "format": "url",
+            "example": "https://trello.com/c/H0TZyzbK"
+          },
+          "subscribed": {
+            "type": "boolean",
+            "example": false
+          },
+          "url": {
+            "type": "string",
+            "format": "url",
+            "example": "https://trello.com/c/H0TZyzbK/4-%F0%9F%91%8B-what-why-how"
+          },
+          "cover": {
+            "type": "object",
+            "properties": {
+              "idAttachment": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/TrelloID"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "color": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/Color"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "idUploadedBackground": {
+                "type": "string",
+                "nullable": true
+              },
+              "size": {
+                "type": "string",
+                "enum": [
+                  "normal"
+                ]
+              },
+              "brightness": {
+                "type": "string",
+                "enum": [
+                  "light",
+                  "dark"
+                ]
+              },
+              "isTemplate": {
+                "type": "boolean",
+                "example": false
+              }
+            }
           }
         }
       },
@@ -16280,31 +18051,37 @@
       "CheckItem": {
         "type": "object",
         "properties": {
-          "pos": {
-            "type": "string",
-            "example": "1673"
-          },
           "idChecklist": {
+            "$ref": "#/components/schemas/TrelloID"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "complete",
+              "incomplete"
+            ],
+            "example": "incomplete"
+          },
+          "id": {
             "$ref": "#/components/schemas/TrelloID"
           },
           "name": {
             "type": "string"
           },
           "nameData": {
-            "type": "string",
             "nullable": true,
             "example": null
           },
-          "state": {
-            "type": "string",
-            "example": "incomplete",
-            "enum": [
-              "complete",
-              "incomplete"
-            ]
-          },
-          "id": {
-            "$ref": "#/components/schemas/TrelloID"
+          "pos": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "example": 1673
           }
         }
       },
@@ -16403,6 +18180,49 @@
         "properties": {
           "id": {
             "$ref": "#/components/schemas/TrelloID"
+          },
+          "name": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string",
+            "example": "Organization Name"
+          },
+          "dateLastActivity": {
+            "type": "string",
+            "format": "date",
+            "example": "2018-10-17T19:10:14.808Z"
+          },
+          "prefs": {
+            "$ref": "#/components/schemas/OrganizationPrefs"
+          },
+          "idEnterprise": {
+            "$ref": "#/components/schemas/TrelloID"
+          },
+          "offering": {
+            "type": "string",
+            "example": "trello.enterprise"
+          },
+          "url": {
+            "type": "string",
+            "format": "url",
+            "example": "https://trello.com/w/<name>"
+          },
+          "idBoards": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrelloID"
+            }
+          },
+          "memberships": {
+            "type": "array",
+            "items": {}
+          },
+          "premiumFeatures": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -16482,6 +18302,31 @@
       "Export": {
         "type": "object",
         "properties": {
+          "id": {
+            "$ref": "#/components/schemas/TrelloID"
+          },
+          "status": {
+            "type": "object",
+            "properties": {
+              "attempts": {
+                "type": "number",
+                "example": 0
+              },
+              "finished": {
+                "type": "boolean",
+                "example": false
+              },
+              "stage": {
+                "type": "string",
+                "example": "Export_queued"
+              }
+            }
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2019-11-15T16:55:02.000Z"
+          },
           "size": {
             "type": "string",
             "nullable": true,
@@ -16491,17 +18336,6 @@
             "type": "string",
             "nullable": true,
             "example": null
-          },
-          "startedAt": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2019-11-15T16:55:02Z"
-          },
-          "id": {
-            "$ref": "#/components/schemas/TrelloID"
-          },
-          "status": {
-            "$ref": "#/components/schemas/ExportStatus"
           }
         }
       },
@@ -16514,7 +18348,7 @@
           },
           "name": {
             "type": "string",
-            "example": "Priority 🏔"
+            "example": "Priority \ud83c\udfd4"
           },
           "options": {
             "type": "array",
@@ -16641,27 +18475,16 @@
       "Enterprise": {
         "type": "object",
         "properties": {
+          "id": {
+            "$ref": "#/components/schemas/TrelloID"
+          },
+          "name": {
+            "type": "string",
+            "example": "bentley_test"
+          },
           "displayName": {
             "type": "string",
             "example": "Bentley's Test Enterprise!"
-          },
-          "domains": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "format": "url"
-            }
-          },
-          "ssoActivationFailed": {
-            "type": "boolean"
-          },
-          "dateOrganizationPrefsLastUpdated": {
-            "type": "string",
-            "format": "date"
-          },
-          "isRealEnterprise": {
-            "type": "boolean",
-            "example": true
           },
           "logoHash": {
             "type": "string",
@@ -16674,17 +18497,58 @@
             "example": null
           },
           "prefs": {
-            "$ref": "#/components/schemas/EnterprisePrefs"
-          },
-          "products": {
-            "type": "array",
-            "items": {
-              "type": "number",
-              "format": "integer"
+            "type": "object",
+            "properties": {
+              "ssoOnly": {
+                "type": "boolean",
+                "example": false
+              },
+              "signup": {
+                "type": "object",
+                "properties": {
+                  "banner": {
+                    "type": "string"
+                  },
+                  "bannerHtml": {
+                    "type": "string",
+                    "example": "<p>Hello</p>\n"
+                  }
+                }
+              },
+              "mandatoryTransferDate": {
+                "type": "string",
+                "format": "date",
+                "nullable": true,
+                "example": null
+              },
+              "brandingColor": {
+                "type": "string"
+              },
+              "autoJoinOrganizations": {
+                "type": "boolean",
+                "example": false
+              },
+              "notifications": {
+                "type": "object"
+              },
+              "maxMembers": {
+                "type": "number",
+                "nullable": true,
+                "example": null
+              }
             }
           },
-          "licenses": {
-            "$ref": "#/components/schemas/EnterpriseLicenses"
+          "organizationPrefs": {
+            "$ref": "#/components/schemas/OrganizationPrefs"
+          },
+          "ssoActivationFailed": {
+            "type": "boolean"
+          },
+          "idAdmins": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrelloID"
+            }
           },
           "enterpriseDomains": {
             "type": "array",
@@ -16693,24 +18557,9 @@
               "format": "url"
             }
           },
-          "idp": {
-            "$ref": "#/components/schemas/EnterpriseIdp"
-          },
-          "organizationPrefs": {
-            "$ref": "#/components/schemas/EnterpriseOrganizationPrefs"
-          },
-          "idAdmins": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TrelloID"
-            }
-          },
-          "name": {
-            "type": "string",
-            "example": "bentley_test"
-          },
-          "id": {
-            "$ref": "#/components/schemas/TrelloID"
+          "isRealEnterprise": {
+            "type": "boolean",
+            "example": true
           },
           "pluginWhitelistingEnabled": {
             "type": "array",
@@ -16722,6 +18571,82 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/TrelloID"
+            }
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "integer"
+            }
+          },
+          "licenses": {
+            "type": "object",
+            "properties": {
+              "maxMembers": {
+                "type": "number",
+                "nullable": true,
+                "format": "integer",
+                "example": null
+              },
+              "totalMembers": {
+                "type": "number",
+                "format": "integer",
+                "example": 5
+              },
+              "relatedEnterprises": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "example": "enterprise_name"
+                    },
+                    "displayName": {
+                      "type": "string",
+                      "example": "My Test Enterprise!"
+                    },
+                    "count": {
+                      "type": "number",
+                      "example": 5,
+                      "format": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "domains": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "url"
+            }
+          },
+          "dateOrganizationPrefsLastUpdated": {
+            "type": "string",
+            "example": "2019-08-22T18:15:53.546Z",
+            "format": "date"
+          },
+          "idp": {
+            "type": "object",
+            "properties": {
+              "requestSigned": {
+                "type": "boolean",
+                "example": false
+              },
+              "certificate": {
+                "type": "string",
+                "nullable": true,
+                "example": null
+              },
+              "loginUrl": {
+                "type": "string",
+                "format": "url",
+                "nullable": true,
+                "example": null
+              }
             }
           }
         }
@@ -16821,7 +18746,12 @@
         "type": "object",
         "properties": {
           "attachments": {
-            "$ref": "#/components/schemas/LimitsAttachments"
+            "type": "object",
+            "properties": {
+              "perBoard": {
+                "$ref": "#/components/schemas/LimitsObject"
+              }
+            }
           }
         }
       },
@@ -16841,45 +18771,107 @@
       "Member": {
         "type": "object",
         "properties": {
+          "id": {
+            "$ref": "#/components/schemas/TrelloID"
+          },
+          "activityBlocked": {
+            "type": "boolean",
+            "example": false
+          },
+          "avatarHash": {
+            "type": "string",
+            "example": "fc8faaaee46666a4eb8b626c08933e16"
+          },
+          "avatarUrl": {
+            "type": "string",
+            "format": "url",
+            "example": "https://trello-avatars.s3.amazonaws.com/fc8faaaee46666a4eb8b626c08933e16"
+          },
+          "bio": {
+            "type": "string",
+            "example": "\ud83d\udc4b I'm a developer advocate at Trello!"
+          },
+          "bioData": {
+            "type": "object",
+            "properties": {
+              "emoji": {
+                "type": "object"
+              }
+            }
+          },
+          "confirmed": {
+            "type": "boolean",
+            "example": true
+          },
+          "fullName": {
+            "type": "string",
+            "example": "Bentley Cook"
+          },
+          "idEnterprise": {
+            "$ref": "#/components/schemas/TrelloID"
+          },
           "idEnterprisesDeactivated": {
             "type": "array",
             "items": {
               "type": "string"
             }
           },
-          "aaEnrolledDate": {
-            "type": "string",
-            "nullable": true,
-            "example": null
-          },
           "idMemberReferrer": {
-            "$ref": "#/components/schemas/TrelloID"
-          },
-          "bio": {
-            "type": "string",
-            "example": "👋 I'm a developer advocate at Trello!"
-          },
-          "avatarSource": {
-            "type": "string",
-            "example": "gravatar",
-            "enum": [
-              "gravatar",
-              "upload"
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TrelloID"
+              },
+              {
+                "type": "null"
+              }
             ]
           },
-          "idBoardsPinned": {
+          "idPremOrgsAdmin": {
             "type": "array",
-            "nullable": true,
             "items": {
               "$ref": "#/components/schemas/TrelloID"
             }
           },
-          "nonPublic": {
-            "$ref": "#/components/schemas/MemberNonPublic"
+          "initials": {
+            "type": "string",
+            "example": "BC"
           },
-          "confirmed": {
+          "memberType": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "ghost"
+            ],
+            "example": "normal"
+          },
+          "nonPublic": {
+            "type": "object",
+            "description": "Profile data with restricted visibility. These fields are visible only to members of the\nsame organization. The values here (full name, for example) may differ from the values\nat the top level of the response.\n",
+            "properties": {
+              "fullName": {
+                "type": "string",
+                "example": "Bentley Cook"
+              },
+              "initials": {
+                "type": "string",
+                "example": "BC"
+              },
+              "avatarUrl": {
+                "type": "string",
+                "format": "url",
+                "example": "https://trello-members.s3.amazonaws.com/5b02e7f4e1facdc393169f9d/db2adf80c2e6c26b76e1f10400eb4c45",
+                "description": "A URL that references the non-public avatar for the member"
+              },
+              "avatarHash": {
+                "type": "string",
+                "example": "db2adf80c2e6c26b76e1f10400eb4c45"
+              }
+            }
+          },
+          "nonPublicAvailable": {
             "type": "boolean",
-            "example": true
+            "example": false,
+            "description": "Whether the response contains non-public profile data for the member"
           },
           "products": {
             "type": "array",
@@ -16887,22 +18879,21 @@
               "type": "integer"
             }
           },
-          "activityBlocked": {
-            "type": "boolean",
-            "example": false
-          },
-          "uploadedAvatarHash": {
+          "url": {
             "type": "string",
-            "example": "dac3ad49ff117829dd63a79bb2ea3426"
+            "format": "url",
+            "example": "https://trello.com/bentleycook"
           },
-          "id": {
-            "$ref": "#/components/schemas/TrelloID"
+          "username": {
+            "type": "string",
+            "example": "bentleycook"
           },
-          "idOrganizations": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TrelloID"
-            }
+          "status": {
+            "type": "string",
+            "enum": [
+              "disconnected"
+            ],
+            "example": "disconnected"
           },
           "aaEmail": {
             "type": "string",
@@ -16910,18 +18901,45 @@
             "nullable": true,
             "example": null
           },
-          "trophies": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
+          "aaEnrolledDate": {
+            "type": "string",
+            "example": null,
+            "nullable": true
           },
-          "bioData": {
-            "$ref": "#/components/schemas/CardDescData"
+          "aaId": {
+            "type": "string",
+            "example": null,
+            "nullable": true
+          },
+          "avatarSource": {
+            "type": "string",
+            "enum": [
+              "gravatar",
+              "upload",
+              "none",
+              "atlassianAccount"
+            ],
+            "example": "gravatar"
           },
           "email": {
             "type": "string",
             "example": "bcook@atlassian.com"
+          },
+          "gravatarHash": {
+            "type": "string",
+            "example": "0a1e804f6e35a65ae5e1f7ef4c92471c"
+          },
+          "idBoards": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrelloID"
+            }
+          },
+          "idOrganizations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrelloID"
+            }
           },
           "idEnterprisesAdmin": {
             "type": "array",
@@ -16932,22 +18950,50 @@
           "limits": {
             "$ref": "#/components/schemas/LimitsObject"
           },
-          "uploadedAvatarUrl": {
-            "type": "string",
-            "format": "url",
-            "example": "https://trello-avatars.s3.amazonaws.com/dac3ad49ff117829dd63a79bb2ea3426"
+          "loginTypes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "password"
+            }
+          },
+          "marketingOptIn": {
+            "type": "object",
+            "properties": {
+              "optedIn": {
+                "type": "boolean",
+                "example": false
+              },
+              "date": {
+                "type": "string",
+                "format": "date",
+                "example": "2018-04-26T17:03:25.155Z"
+              }
+            }
           },
           "messagesDismissed": {
-            "$ref": "#/components/schemas/MemberMessagesDismissed"
-          },
-          "avatarUrl": {
-            "type": "string",
-            "format": "url",
-            "example": "https://trello-avatars.s3.amazonaws.com/fc8faaaee46666a4eb8b626c08933e16"
-          },
-          "initials": {
-            "type": "string",
-            "example": "BC"
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "example": "ad-security-features"
+                },
+                "count": {
+                  "type": "string",
+                  "example": 4
+                },
+                "lastDismissed": {
+                  "type": "string",
+                  "format": "date",
+                  "example": "2019-03-11T20:19:46.809Z"
+                },
+                "_id": {
+                  "$ref": "#/components/schemas/TrelloID"
+                }
+              }
+            }
           },
           "oneTimeMessagesDismissed": {
             "type": "array",
@@ -16955,14 +19001,23 @@
               "type": "string"
             }
           },
-          "nonPublicAvailable": {
-            "type": "boolean",
-            "description": "Whether the response contains non-public profile data for the member",
-            "example": false
+          "prefs": {
+            "$ref": "#/components/schemas/MemberPrefs"
           },
-          "fullName": {
+          "trophies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "uploadedAvatarHash": {
             "type": "string",
-            "example": "Bentley Cook"
+            "example": "dac3ad49ff117829dd63a79bb2ea3426"
+          },
+          "uploadedAvatarUrl": {
+            "type": "string",
+            "format": "url",
+            "example": "https://trello-avatars.s3.amazonaws.com/dac3ad49ff117829dd63a79bb2ea3426"
           },
           "premiumFeatures": {
             "type": "array",
@@ -16970,82 +19025,19 @@
               "type": "string"
             }
           },
-          "loginTypes": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "example": "password",
-              "enum": [
-                "password",
-                "saml"
-              ]
-            }
-          },
-          "idPremOrgsAdmin": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TrelloID"
-            }
-          },
-          "url": {
-            "type": "string",
-            "format": "url",
-            "example": "https://trello.com/bentleycook"
-          },
-          "marketingOptIn": {
-            "$ref": "#/components/schemas/MemberMarketingOptIn"
-          },
-          "prefs": {
-            "$ref": "#/components/schemas/MemberPrefs"
-          },
-          "gravatarHash": {
-            "type": "string",
-            "example": "0a1e804f6e35a65ae5e1f7ef4c92471c"
-          },
-          "ixUpdate": {
-            "type": "number",
-            "example": 48427
-          },
-          "avatarHash": {
-            "type": "string",
-            "example": "fc8faaaee46666a4eb8b626c08933e16"
-          },
-          "aaId": {
-            "type": "string",
-            "nullable": true,
-            "example": null
-          },
-          "idEnterprise": {
-            "$ref": "#/components/schemas/TrelloID"
-          },
           "isAaMastered": {
             "type": "boolean",
             "example": false
           },
-          "memberType": {
-            "type": "string",
-            "example": "normal",
-            "enum": [
-              "normal",
-              "ghost"
-            ]
+          "ixUpdate": {
+            "nullable": true
           },
-          "idBoards": {
+          "idBoardsPinned": {
             "type": "array",
+            "nullable": true,
             "items": {
               "$ref": "#/components/schemas/TrelloID"
             }
-          },
-          "username": {
-            "type": "string",
-            "example": "bentleycook"
-          },
-          "status": {
-            "type": "string",
-            "example": "disconnected",
-            "enum": [
-              "disconnected"
-            ]
           }
         }
       },
@@ -17102,7 +19094,7 @@
           },
           "native": {
             "type": "string",
-            "example": "😀"
+            "example": "\ud83d\ude00"
           },
           "unified": {
             "type": "string",
@@ -17155,7 +19147,59 @@
         "type": "object",
         "properties": {
           "id": {
-            "$ref": "#/components/schemas/TrelloID"
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "default",
+              "premium",
+              "gradient",
+              "custom"
+            ]
+          },
+          "tile": {
+            "type": "boolean"
+          },
+          "brightness": {
+            "type": "string",
+            "enum": [
+              "dark",
+              "light",
+              "unknown"
+            ]
+          },
+          "color": {
+            "type": "string",
+            "nullable": true
+          },
+          "fullSizeUrl": {
+            "type": "string"
+          },
+          "scaled": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "width": {
+                  "type": "integer"
+                },
+                "height": {
+                  "type": "integer"
+                },
+                "url": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "bottomColor": {
+            "type": "string",
+            "nullable": true
+          },
+          "topColor": {
+            "type": "string",
+            "nullable": true
           }
         }
       },
@@ -17185,18 +19229,6 @@
       "TokenPermission": {
         "type": "object",
         "properties": {
-          "read": {
-            "type": "boolean"
-          },
-          "modelType": {
-            "type": "string",
-            "enum": [
-              "board",
-              "member",
-              "organization",
-              "enterprise"
-            ]
-          },
           "idModel": {
             "oneOf": [
               {
@@ -17209,6 +19241,22 @@
                 ]
               }
             ]
+          },
+          "modelType": {
+            "type": "string",
+            "enum": [
+              "board",
+              "member",
+              "organization",
+              "enterprise",
+              "Board",
+              "Member",
+              "Organization",
+              "Enterprise"
+            ]
+          },
+          "read": {
+            "type": "boolean"
           },
           "write": {
             "type": "boolean"
@@ -17279,15 +19327,31 @@
       },
       "Memberships": {
         "type": "object",
+        "description": "",
         "properties": {
           "id": {
             "$ref": "#/components/schemas/TrelloID"
+          },
+          "idMember": {
+            "$ref": "#/components/schemas/TrelloID"
+          },
+          "memberType": {
+            "type": "string",
+            "enum": [
+              "admin",
+              "normal",
+              "observer"
+            ]
+          },
+          "unconfirmed": {
+            "type": "boolean"
+          },
+          "deactivated": {
+            "type": "boolean"
           }
-        },
-        "description": ""
+        }
       },
       "TrelloID": {
-        "pattern": "^[0-9a-fA-F]{24}$",
         "type": "string",
         "example": "5abbe4b7ddc1b351ef961414"
       },
@@ -17384,7 +19448,63 @@
           "trello": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/EmojiTrello"
+              "type": "object",
+              "properties": {
+                "unified": {
+                  "type": "string",
+                  "example": "1F600"
+                },
+                "name": {
+                  "type": "string",
+                  "example": "GRINNING FACE"
+                },
+                "native": {
+                  "type": "string",
+                  "example": "\ud83d\ude00"
+                },
+                "shortName": {
+                  "type": "string",
+                  "example": "grinning"
+                },
+                "shortNames": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "example": "grinning\""
+                  }
+                },
+                "text": {
+                  "type": "string",
+                  "example": ":)"
+                },
+                "texts": {
+                  "nullable": true,
+                  "example": null
+                },
+                "category": {
+                  "type": "string",
+                  "example": "Smileys & People"
+                },
+                "sheetX": {
+                  "type": "number",
+                  "example": 30
+                },
+                "sheetY": {
+                  "type": "number",
+                  "example": 24
+                },
+                "tts": {
+                  "type": "string",
+                  "example": "grinning face"
+                },
+                "keywords": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "example": "face"
+                  }
+                }
+              }
             }
           }
         }
@@ -17407,15 +19527,57 @@
       "ClaimableOrganizations": {
         "type": "object",
         "properties": {
-          "claimableCount": {
-            "type": "number",
-            "example": 2
-          },
           "organizations": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/ClaimableOrganizationsOrganizations"
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "example": "organization_name"
+                },
+                "displayName": {
+                  "type": "string",
+                  "example": "Organization Name"
+                },
+                "activeMembershipCount": {
+                  "type": "number",
+                  "example": 5
+                },
+                "idActiveAdmins": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TrelloID"
+                  }
+                },
+                "products": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "format": "integer"
+                  }
+                },
+                "id": {
+                  "$ref": "#/components/schemas/TrelloID"
+                },
+                "logoUrl": {
+                  "type": "string",
+                  "nullable": true,
+                  "example": null
+                },
+                "dateLastActive": {
+                  "type": "string",
+                  "nullable": true,
+                  "example": "2019-08-22T18:15:53.546Z",
+                  "format": "date",
+                  "description": "The date of the most recent activity on any of the boards in the workspace. If the workspace has no boards, or the boards have no activity, this value will be null."
+                }
+              }
             }
+          },
+          "claimableCount": {
+            "type": "number",
+            "example": 2
           }
         }
       },
@@ -17495,18 +19657,23 @@
       "CustomSticker": {
         "type": "object",
         "properties": {
-          "scaled": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/CustomStickerScaled"
-            }
-          },
           "id": {
             "$ref": "#/components/schemas/TrelloID"
           },
           "url": {
             "type": "string",
             "format": "url"
+          },
+          "scaled": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "$ref": "#/components/schemas/TrelloID"
+                }
+              }
+            }
           }
         }
       },
@@ -17523,32 +19690,82 @@
       "CustomField": {
         "type": "object",
         "properties": {
-          "display": {
-            "$ref": "#/components/schemas/CustomFieldDisplay"
-          },
           "id": {
             "$ref": "#/components/schemas/TrelloID"
           },
+          "idModel": {
+            "type": "string",
+            "example": "586e8f681d4fe9b06a928307"
+          },
           "modelType": {
             "type": "string",
-            "example": "board",
             "enum": [
-              "card",
               "board",
-              "member"
-            ]
+              "member",
+              "organization",
+              "enterprise",
+              "Board",
+              "Member",
+              "Organization",
+              "Enterprise"
+            ],
+            "example": "board"
           },
           "fieldGroup": {
             "type": "string",
             "example": "f6177ba6839d6fff0f73922c1cea105e793fda8a1433d466104dacc0b7c56955"
           },
+          "display": {
+            "type": "object",
+            "properties": {
+              "cardFront": {
+                "type": "boolean",
+                "example": true
+              },
+              "name": {
+                "type": "string",
+                "example": "Priority \ud83c\udfd4"
+              },
+              "pos": {
+                "type": "string",
+                "example": "98304,"
+              },
+              "options": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "$ref": "#/components/schemas/TrelloID"
+                    },
+                    "idCustomField": {
+                      "$ref": "#/components/schemas/TrelloID"
+                    },
+                    "value": {
+                      "type": "object",
+                      "properties": {
+                        "text": {
+                          "type": "string",
+                          "example": "High"
+                        }
+                      }
+                    },
+                    "color": {
+                      "type": "string",
+                      "example": "red"
+                    },
+                    "pos": {
+                      "type": "number",
+                      "example": 16384
+                    }
+                  }
+                }
+              }
+            }
+          },
           "type": {
             "type": "string",
             "example": "list"
-          },
-          "idModel": {
-            "type": "string",
-            "example": "586e8f681d4fe9b06a928307"
           }
         }
       },
@@ -17576,6 +19793,198 @@
         "properties": {
           "id": {
             "$ref": "#/components/schemas/TrelloID"
+          },
+          "name": {
+            "type": "string"
+          },
+          "public": {
+            "type": "boolean"
+          },
+          "url": {
+            "type": "string"
+          },
+          "idOrganizationOwner": {
+            "$ref": "#/components/schemas/TrelloID"
+          },
+          "author": {
+            "type": "string"
+          },
+          "capabilities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "iframeConnectorUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "privacyUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "moderatedState": {
+            "type": "string",
+            "nullable": true
+          },
+          "supportEmail": {
+            "type": "string",
+            "nullable": true
+          },
+          "icon": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string"
+              }
+            }
+          },
+          "listing": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "locale": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "overview": {
+                "type": "string"
+              }
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "heroImageUrl": {
+            "nullable": true
+          },
+          "usageBrackets": {
+            "type": "object",
+            "properties": {
+              "boards": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      },
+      "CheckItemState": {
+        "type": "object",
+        "properties": {
+          "idCheckItem": {
+            "$ref": "#/components/schemas/TrelloID"
+          },
+          "state": {
+            "type": "string"
+          }
+        }
+      },
+      "CustomFieldOption": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/TrelloID"
+          },
+          "idCustomField": {
+            "$ref": "#/components/schemas/TrelloID"
+          },
+          "value": {
+            "type": "object"
+          },
+          "color": {
+            "type": "string"
+          },
+          "pos": {
+            "type": "number"
+          }
+        }
+      },
+      "ReactionsSummary": {
+        "type": "object",
+        "properties": {}
+      },
+      "Sticker": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/TrelloID"
+          },
+          "top": {
+            "type": "number"
+          },
+          "left": {
+            "type": "number"
+          },
+          "zIndex": {
+            "type": "integer"
+          },
+          "rotate": {
+            "type": "number"
+          },
+          "image": {
+            "type": "string"
+          },
+          "imageUrl": {
+            "type": "string"
+          }
+        }
+      },
+      "posStringOrNumber": {
+        "oneOf": [
+          {
+            "type": "string",
+            "enum": [
+              "top",
+              "bottom"
+            ]
+          },
+          {
+            "type": "number",
+            "format": "float",
+            "example": 1293.5
+          }
+        ]
+      },
+      "OrganizationPrefs": {
+        "type": "object",
+        "properties": {
+          "boardVisibilityRestrict": {
+            "type": "object"
+          },
+          "boardDeleteRestrict": {
+            "type": "object"
+          },
+          "attachmentRestrictions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "computer",
+                "trello",
+                "google-drive",
+                "box",
+                "onedrive",
+                "link"
+              ]
+            }
+          },
+          "permissionLevel": {
+            "type": "string",
+            "enum": [
+              "org",
+              "private",
+              "public",
+              "enterprise",
+              "domain"
+            ],
+            "example": "private"
           }
         }
       }

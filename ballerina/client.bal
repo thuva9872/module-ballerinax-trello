@@ -41,7 +41,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function get actions/[TrelloID id](map<string|string[]> headers = {}, *GetActionsIdQueries queries) returns error? {
+    resource isolated function get actions/[TrelloID id](map<string|string[]> headers = {}, *GetActionsIdQueries queries) returns Action|error {
         string resourcePath = string `/actions/${getEncodedUri(id)}`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -56,7 +56,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function put actions/[TrelloID id](map<string|string[]> headers = {}, *PutActionsIdQueries queries) returns error? {
+    resource isolated function put actions/[TrelloID id](map<string|string[]> headers = {}, *PutActionsIdQueries queries) returns Action|error {
         string resourcePath = string `/actions/${getEncodedUri(id)}`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -71,7 +71,7 @@ public isolated client class Client {
     # + id - The ID of the Action
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function delete actions/[TrelloID id](map<string|string[]> headers = {}) returns error? {
+    resource isolated function delete actions/[TrelloID id](map<string|string[]> headers = {}) returns Action|error {
         string resourcePath = string `/actions/${getEncodedUri(id)}`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -191,7 +191,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function put actions/[TrelloID id]/text(map<string|string[]> headers = {}, *PutActionsIdTextQueries queries) returns error? {
+    resource isolated function put actions/[TrelloID id]/text(map<string|string[]> headers = {}, *PutActionsIdTextQueries queries) returns Action|error {
         string resourcePath = string `/actions/${getEncodedUri(id)}/text`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -207,7 +207,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function get actions/[TrelloID idAction]/reactions(map<string|string[]> headers = {}, *GetActionsIdactionReactionsQueries queries) returns error? {
+    resource isolated function get actions/[TrelloID idAction]/reactions(map<string|string[]> headers = {}, *GetActionsIdactionReactionsQueries queries) returns Emoji[]|error {
         string resourcePath = string `/actions/${getEncodedUri(idAction)}/reactions`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -221,7 +221,7 @@ public isolated client class Client {
     # + idAction - The ID of the action
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function post actions/[TrelloID idAction]/reactions(IdActionReactionsBody payload, map<string|string[]> headers = {}) returns error? {
+    resource isolated function post actions/[TrelloID idAction]/reactions(IdActionReactionsBody payload, map<string|string[]> headers = {}) returns Emoji|error {
         string resourcePath = string `/actions/${getEncodedUri(idAction)}/reactions`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -240,7 +240,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function get actions/[TrelloID idAction]/reactions/[TrelloID id](map<string|string[]> headers = {}, *GetActionsIdactionReactionsIdQueries queries) returns error? {
+    resource isolated function get actions/[TrelloID idAction]/reactions/[TrelloID id](map<string|string[]> headers = {}, *GetActionsIdactionReactionsIdQueries queries) returns Emoji|error {
         string resourcePath = string `/actions/${getEncodedUri(idAction)}/reactions/${getEncodedUri(id)}`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -255,7 +255,7 @@ public isolated client class Client {
     # + id - The ID of the reaction
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function delete actions/[TrelloID idAction]/reactions/[TrelloID id](map<string|string[]> headers = {}) returns error? {
+    resource isolated function delete actions/[TrelloID idAction]/reactions/[TrelloID id](map<string|string[]> headers = {}) returns Emoji|error {
         string resourcePath = string `/actions/${getEncodedUri(idAction)}/reactions/${getEncodedUri(id)}`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -269,7 +269,7 @@ public isolated client class Client {
     # + idAction - The ID of the action
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function get actions/[TrelloID idAction]/reactionsSummary(map<string|string[]> headers = {}) returns error? {
+    resource isolated function get actions/[TrelloID idAction]/reactionsSummary(map<string|string[]> headers = {}) returns ReactionsSummary[]|error {
         string resourcePath = string `/actions/${getEncodedUri(idAction)}/reactionsSummary`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -282,7 +282,7 @@ public isolated client class Client {
     #
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function get applications/[string 'key]/compliance(map<string|string[]> headers = {}) returns error? {
+    resource isolated function get applications/[string 'key]/compliance(map<string|string[]> headers = {}) returns Plugin|error {
         string resourcePath = string `/applications/${getEncodedUri('key)}/compliance`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -296,7 +296,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function get batch(map<string|string[]> headers = {}, *GetBatchQueries queries) returns error? {
+    resource isolated function get batch(map<string|string[]> headers = {}, *GetBatchQueries queries) returns Card[]|error {
         string resourcePath = string `/batch`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -311,7 +311,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function get boards/[TrelloID id]/memberships(map<string|string[]> headers = {}, *GetBoardsIdMembershipsQueries queries) returns Memberships|error {
+    resource isolated function get boards/[TrelloID id]/memberships(map<string|string[]> headers = {}, *GetBoardsIdMembershipsQueries queries) returns Memberships[]|error {
         string resourcePath = string `/boards/${getEncodedUri(id)}/memberships`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -339,7 +339,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function put boards/[TrelloID id](map<string|string[]> headers = {}, *PutBoardsIdQueries queries) returns error? {
+    resource isolated function put boards/[TrelloID id](map<string|string[]> headers = {}, *PutBoardsIdQueries queries) returns Board|error {
         string resourcePath = string `/boards/${getEncodedUri(id)}`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -369,7 +369,7 @@ public isolated client class Client {
     # + 'field - The field you'd like to receive. Valid values: closed, dateLastActivity, dateLastView, desc, descData, idMemberCreator, idOrganization, invitations, invited, labelNames, memberships, name, pinned, powerUps, prefs, shortLink, shortUrl, starred, subscribed, url
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function get boards/[string id]/[string 'field](map<string|string[]> headers = {}) returns error? {
+    resource isolated function get boards/[string id]/[string 'field](map<string|string[]> headers = {}) returns Board|error {
         string resourcePath = string `/boards/${getEncodedUri(id)}/${getEncodedUri('field)}`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -383,7 +383,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function get boards/[string boardId]/actions(map<string|string[]> headers = {}, *GetBoardsIdActionsQueries queries) returns error? {
+    resource isolated function get boards/[string boardId]/actions(map<string|string[]> headers = {}, *GetBoardsIdActionsQueries queries) returns Action[]|error {
         string resourcePath = string `/boards/${getEncodedUri(boardId)}/actions`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -412,7 +412,7 @@ public isolated client class Client {
     # + id - The ID of the board
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function get boards/[string id]/checklists(map<string|string[]> headers = {}) returns error? {
+    resource isolated function get boards/[string id]/checklists(map<string|string[]> headers = {}) returns Checklist[]|error {
         string resourcePath = string `/boards/${getEncodedUri(id)}/checklists`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -425,7 +425,7 @@ public isolated client class Client {
     #
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function get boards/[string id]/cards(map<string|string[]> headers = {}) returns error? {
+    resource isolated function get boards/[string id]/cards(map<string|string[]> headers = {}) returns Card[]|error {
         string resourcePath = string `/boards/${getEncodedUri(id)}/cards`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -440,7 +440,7 @@ public isolated client class Client {
     # + filter - One of: `all`, `closed`, `complete`, `incomplete`, `none`, `open`, `visible`
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function get boards/[string id]/cards/["all"|"closed"|"complete"|"incomplete"|"none"|"open"|"visible" filter](map<string|string[]> headers = {}) returns error? {
+    resource isolated function get boards/[string id]/cards/["all"|"closed"|"complete"|"incomplete"|"none"|"open"|"visible" filter](map<string|string[]> headers = {}) returns Card[]|error {
         string resourcePath = string `/boards/${getEncodedUri(id)}/cards/${getEncodedUri(filter)}`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -469,7 +469,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function get boards/[TrelloID id]/labels(map<string|string[]> headers = {}, *GetBoardsIdLabelsQueries queries) returns error? {
+    resource isolated function get boards/[TrelloID id]/labels(map<string|string[]> headers = {}, *GetBoardsIdLabelsQueries queries) returns Label[]|error {
         string resourcePath = string `/boards/${getEncodedUri(id)}/labels`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -485,7 +485,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function post boards/[string id]/labels(map<string|string[]> headers = {}, *PostBoardsIdLabelsQueries queries) returns error? {
+    resource isolated function post boards/[string id]/labels(map<string|string[]> headers = {}, *PostBoardsIdLabelsQueries queries) returns Label|error {
         string resourcePath = string `/boards/${getEncodedUri(id)}/labels`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -532,7 +532,7 @@ public isolated client class Client {
     # + filter - One of `all`, `closed`, `none`, `open`
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function get boards/[TrelloID id]/lists/[ViewFilter filter](map<string|string[]> headers = {}) returns error? {
+    resource isolated function get boards/[TrelloID id]/lists/[ViewFilter filter](map<string|string[]> headers = {}) returns TrelloList[]|error {
         string resourcePath = string `/boards/${getEncodedUri(id)}/lists/${getEncodedUri(filter)}`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -546,7 +546,7 @@ public isolated client class Client {
     # + id - The ID of the board
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function get boards/[TrelloID id]/members(map<string|string[]> headers = {}) returns error? {
+    resource isolated function get boards/[TrelloID id]/members(map<string|string[]> headers = {}) returns Member[]|error {
         string resourcePath = string `/boards/${getEncodedUri(id)}/members`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -561,7 +561,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function put boards/[TrelloID id]/members(IdMembersBody payload, map<string|string[]> headers = {}, *PutBoardsIdMembersQueries queries) returns error? {
+    resource isolated function put boards/[TrelloID id]/members(IdMembersBody payload, map<string|string[]> headers = {}, *PutBoardsIdMembersQueries queries) returns Member[]|error {
         string resourcePath = string `/boards/${getEncodedUri(id)}/members`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -580,7 +580,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function put boards/[TrelloID id]/members/[TrelloID idMember](map<string|string[]> headers = {}, *PutBoardsIdMembersIdmemberQueries queries) returns error? {
+    resource isolated function put boards/[TrelloID id]/members/[TrelloID idMember](map<string|string[]> headers = {}, *PutBoardsIdMembersIdmemberQueries queries) returns Member|error {
         string resourcePath = string `/boards/${getEncodedUri(id)}/members/${getEncodedUri(idMember)}`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -596,7 +596,7 @@ public isolated client class Client {
     # + idMember - The id of the member to add to the board
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function delete boards/[TrelloID id]/members/[TrelloID idMember](map<string|string[]> headers = {}) returns error? {
+    resource isolated function delete boards/[TrelloID id]/members/[TrelloID idMember](map<string|string[]> headers = {}) returns Member|error {
         string resourcePath = string `/boards/${getEncodedUri(id)}/members/${getEncodedUri(idMember)}`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -612,7 +612,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function put boards/[TrelloID id]/memberships/[TrelloID idMembership](map<string|string[]> headers = {}, *PutBoardsIdMembershipsIdmembershipQueries queries) returns error? {
+    resource isolated function put boards/[TrelloID id]/memberships/[TrelloID idMembership](map<string|string[]> headers = {}, *PutBoardsIdMembershipsIdmembershipQueries queries) returns Memberships[]|error {
         string resourcePath = string `/boards/${getEncodedUri(id)}/memberships/${getEncodedUri(idMembership)}`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -628,7 +628,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function put boards/[TrelloID id]/myPrefs/emailPosition(map<string|string[]> headers = {}, *PutBoardsIdMyprefsEmailpositionQueries queries) returns error? {
+    resource isolated function put boards/[TrelloID id]/myPrefs/emailPosition(map<string|string[]> headers = {}, *PutBoardsIdMyprefsEmailpositionQueries queries) returns Board|error {
         string resourcePath = string `/boards/${getEncodedUri(id)}/myPrefs/emailPosition`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -644,7 +644,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function put boards/[TrelloID id]/myPrefs/idEmailList(map<string|string[]> headers = {}, *PutBoardsIdMyprefsIdemaillistQueries queries) returns error? {
+    resource isolated function put boards/[TrelloID id]/myPrefs/idEmailList(map<string|string[]> headers = {}, *PutBoardsIdMyprefsIdemaillistQueries queries) returns Board|error {
         string resourcePath = string `/boards/${getEncodedUri(id)}/myPrefs/idEmailList`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -660,7 +660,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function put boards/[TrelloID id]/myPrefs/showSidebar(map<string|string[]> headers = {}, *PutBoardsIdMyPrefsShowsidebarQueries queries) returns error? {
+    resource isolated function put boards/[TrelloID id]/myPrefs/showSidebar(map<string|string[]> headers = {}, *PutBoardsIdMyPrefsShowsidebarQueries queries) returns BoardMyPrefs|error {
         string resourcePath = string `/boards/${getEncodedUri(id)}/myPrefs/showSidebar`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -676,7 +676,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function put boards/[TrelloID id]/myPrefs/showSidebarActivity(map<string|string[]> headers = {}, *PutBoardsIdMyPrefsShowsidebaractivityQueries queries) returns error? {
+    resource isolated function put boards/[TrelloID id]/myPrefs/showSidebarActivity(map<string|string[]> headers = {}, *PutBoardsIdMyPrefsShowsidebaractivityQueries queries) returns BoardMyPrefs|error {
         string resourcePath = string `/boards/${getEncodedUri(id)}/myPrefs/showSidebarActivity`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -692,7 +692,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function put boards/[TrelloID id]/myPrefs/showSidebarBoardActions(map<string|string[]> headers = {}, *PutBoardsIdMyPrefsShowsidebarboardactionsQueries queries) returns error? {
+    resource isolated function put boards/[TrelloID id]/myPrefs/showSidebarBoardActions(map<string|string[]> headers = {}, *PutBoardsIdMyPrefsShowsidebarboardactionsQueries queries) returns BoardMyPrefs|error {
         string resourcePath = string `/boards/${getEncodedUri(id)}/myPrefs/showSidebarBoardActions`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -708,7 +708,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function put boards/[TrelloID id]/myPrefs/showSidebarMembers(map<string|string[]> headers = {}, *PutBoardsIdMyPrefsShowsidebarmembersQueries queries) returns error? {
+    resource isolated function put boards/[TrelloID id]/myPrefs/showSidebarMembers(map<string|string[]> headers = {}, *PutBoardsIdMyPrefsShowsidebarmembersQueries queries) returns BoardMyPrefs|error {
         string resourcePath = string `/boards/${getEncodedUri(id)}/myPrefs/showSidebarMembers`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -718,7 +718,7 @@ public isolated client class Client {
         return self.clientEp->put(resourcePath, request, headers);
     }
 
-    resource isolated function post boards(map<string|string[]> headers = {}, *PostBoardsQueries queries) returns error? {
+    resource isolated function post boards(map<string|string[]> headers = {}, *PostBoardsQueries queries) returns Board|error {
         string resourcePath = string `/boards/`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -733,7 +733,7 @@ public isolated client class Client {
     # + id - The id of the board to update
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function post boards/[TrelloID id]/calendarKey/generate(map<string|string[]> headers = {}) returns error? {
+    resource isolated function post boards/[TrelloID id]/calendarKey/generate(map<string|string[]> headers = {}) returns Board|error {
         string resourcePath = string `/boards/${getEncodedUri(id)}/calendarKey/generate`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -748,7 +748,7 @@ public isolated client class Client {
     # + id - The id of the board to update
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function post boards/[TrelloID id]/emailKey/generate(map<string|string[]> headers = {}) returns error? {
+    resource isolated function post boards/[TrelloID id]/emailKey/generate(map<string|string[]> headers = {}) returns Board|error {
         string resourcePath = string `/boards/${getEncodedUri(id)}/emailKey/generate`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -764,7 +764,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function post boards/[TrelloID id]/idTags(map<string|string[]> headers = {}, *PostBoardsIdIdtagsQueries queries) returns error? {
+    resource isolated function post boards/[TrelloID id]/idTags(map<string|string[]> headers = {}, *PostBoardsIdIdtagsQueries queries) returns Board|error {
         string resourcePath = string `/boards/${getEncodedUri(id)}/idTags`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -779,7 +779,7 @@ public isolated client class Client {
     # + id - The id of the board to update
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function post boards/[TrelloID id]/markedAsViewed(map<string|string[]> headers = {}) returns error? {
+    resource isolated function post boards/[TrelloID id]/markedAsViewed(map<string|string[]> headers = {}) returns Board|error {
         string resourcePath = string `/boards/${getEncodedUri(id)}/markedAsViewed`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -812,7 +812,7 @@ public isolated client class Client {
     # 
     # # Deprecated
     @deprecated
-    resource isolated function post boards/[TrelloID id]/boardPlugins(map<string|string[]> headers = {}, *PostBoardsIdBoardpluginsQueries queries) returns error? {
+    resource isolated function post boards/[TrelloID id]/boardPlugins(map<string|string[]> headers = {}, *PostBoardsIdBoardpluginsQueries queries) returns Plugin|error {
         string resourcePath = string `/boards/${getEncodedUri(id)}/boardPlugins`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -831,7 +831,7 @@ public isolated client class Client {
     # 
     # # Deprecated
     @deprecated
-    resource isolated function delete boards/[TrelloID id]/boardPlugins/[TrelloID idPlugin](map<string|string[]> headers = {}) returns error? {
+    resource isolated function delete boards/[TrelloID id]/boardPlugins/[TrelloID idPlugin](map<string|string[]> headers = {}) returns Plugin|error {
         string resourcePath = string `/boards/${getEncodedUri(id)}/boardPlugins/${getEncodedUri(idPlugin)}`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -846,7 +846,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function get boards/[TrelloID id]/plugins(map<string|string[]> headers = {}, *GetBoardIdPluginsQueries queries) returns Plugin|error {
+    resource isolated function get boards/[TrelloID id]/plugins(map<string|string[]> headers = {}, *GetBoardIdPluginsQueries queries) returns Plugin[]|error {
         string resourcePath = string `/boards/${getEncodedUri(id)}/plugins`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -909,7 +909,7 @@ public isolated client class Client {
     # + id - The ID of the Card
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function delete cards/[TrelloID id](map<string|string[]> headers = {}) returns TrelloList|error {
+    resource isolated function delete cards/[TrelloID id](map<string|string[]> headers = {}) returns Card|error {
         string resourcePath = string `/cards/${getEncodedUri(id)}`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -969,7 +969,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function post cards/[TrelloID id]/attachments(map<string|string[]> headers = {}, *PostCardsIdAttachmentsQueries queries) returns InlineResponseItems2002[]|error {
+    resource isolated function post cards/[TrelloID id]/attachments(map<string|string[]> headers = {}, *PostCardsIdAttachmentsQueries queries) returns InlineResponseItems2002|error {
         string resourcePath = string `/cards/${getEncodedUri(id)}/attachments`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -986,7 +986,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function get cards/[TrelloID id]/attachments/[TrelloID idAttachment](map<string|string[]> headers = {}, *GetCardsIdAttachmentsIdattachmentQueries queries) returns InlineResponseItems2003[]|error {
+    resource isolated function get cards/[TrelloID id]/attachments/[TrelloID idAttachment](map<string|string[]> headers = {}, *GetCardsIdAttachmentsIdattachmentQueries queries) returns InlineResponseItems2003|error {
         string resourcePath = string `/cards/${getEncodedUri(id)}/attachments/${getEncodedUri(idAttachment)}`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1002,7 +1002,7 @@ public isolated client class Client {
     # + idAttachment - The ID of the attachment to delete
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function delete cards/[TrelloID id]/attachments/[TrelloID idAttachment](map<string|string[]> headers = {}) returns error? {
+    resource isolated function delete cards/[TrelloID id]/attachments/[TrelloID idAttachment](map<string|string[]> headers = {}) returns Attachment|error {
         string resourcePath = string `/cards/${getEncodedUri(id)}/attachments/${getEncodedUri(idAttachment)}`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1017,7 +1017,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function get cards/[TrelloID id]/board(map<string|string[]> headers = {}, *GetCardsIdBoardQueries queries) returns error? {
+    resource isolated function get cards/[TrelloID id]/board(map<string|string[]> headers = {}, *GetCardsIdBoardQueries queries) returns Board|error {
         string resourcePath = string `/cards/${getEncodedUri(id)}/board`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1032,7 +1032,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function get cards/[TrelloID id]/checkItemStates(map<string|string[]> headers = {}, *GetCardsIdCheckitemstatesQueries queries) returns error? {
+    resource isolated function get cards/[TrelloID id]/checkItemStates(map<string|string[]> headers = {}, *GetCardsIdCheckitemstatesQueries queries) returns CheckItemState[]|error {
         string resourcePath = string `/cards/${getEncodedUri(id)}/checkItemStates`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1047,7 +1047,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function get cards/[TrelloID id]/checklists(map<string|string[]> headers = {}, *GetCardsIdChecklistsQueries queries) returns error? {
+    resource isolated function get cards/[TrelloID id]/checklists(map<string|string[]> headers = {}, *GetCardsIdChecklistsQueries queries) returns Checklist[]|error {
         string resourcePath = string `/cards/${getEncodedUri(id)}/checklists`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1062,7 +1062,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function post cards/[TrelloID id]/checklists(map<string|string[]> headers = {}, *PostCardsIdChecklistsQueries queries) returns error? {
+    resource isolated function post cards/[TrelloID id]/checklists(map<string|string[]> headers = {}, *PostCardsIdChecklistsQueries queries) returns Checklist|error {
         string resourcePath = string `/cards/${getEncodedUri(id)}/checklists`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1079,7 +1079,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function get cards/[TrelloID id]/checkItem/[TrelloID idCheckItem](map<string|string[]> headers = {}, *GetCardsIdCheckitemIdcheckitemQueries queries) returns error? {
+    resource isolated function get cards/[TrelloID id]/checkItem/[TrelloID idCheckItem](map<string|string[]> headers = {}, *GetCardsIdCheckitemIdcheckitemQueries queries) returns CheckItem|error {
         string resourcePath = string `/cards/${getEncodedUri(id)}/checkItem/${getEncodedUri(idCheckItem)}`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1095,7 +1095,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function put cards/[TrelloID id]/checkItem/[TrelloID idCheckItem](map<string|string[]> headers = {}, *PutCardsIdCheckitemIdcheckitemQueries queries) returns error? {
+    resource isolated function put cards/[TrelloID id]/checkItem/[TrelloID idCheckItem](map<string|string[]> headers = {}, *PutCardsIdCheckitemIdcheckitemQueries queries) returns CheckItem|error {
         string resourcePath = string `/cards/${getEncodedUri(id)}/checkItem/${getEncodedUri(idCheckItem)}`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1112,7 +1112,7 @@ public isolated client class Client {
     # + idCheckItem - The ID of the checkitem
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function delete cards/[TrelloID id]/checkItem/[TrelloID idCheckItem](map<string|string[]> headers = {}) returns error? {
+    resource isolated function delete cards/[TrelloID id]/checkItem/[TrelloID idCheckItem](map<string|string[]> headers = {}) returns CheckItem|error {
         string resourcePath = string `/cards/${getEncodedUri(id)}/checkItem/${getEncodedUri(idCheckItem)}`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1127,7 +1127,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function get cards/[TrelloID id]/list(map<string|string[]> headers = {}, *GetCardsIdListQueries queries) returns error? {
+    resource isolated function get cards/[TrelloID id]/list(map<string|string[]> headers = {}, *GetCardsIdListQueries queries) returns TrelloList|error {
         string resourcePath = string `/cards/${getEncodedUri(id)}/list`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1142,7 +1142,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function get cards/[TrelloID id]/members(map<string|string[]> headers = {}, *GetCardsIdMembersQueries queries) returns error? {
+    resource isolated function get cards/[TrelloID id]/members(map<string|string[]> headers = {}, *GetCardsIdMembersQueries queries) returns Member[]|error {
         string resourcePath = string `/cards/${getEncodedUri(id)}/members`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1157,7 +1157,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function get cards/[TrelloID id]/membersVoted(map<string|string[]> headers = {}, *GetCardsIdMembersvotedQueries queries) returns error? {
+    resource isolated function get cards/[TrelloID id]/membersVoted(map<string|string[]> headers = {}, *GetCardsIdMembersvotedQueries queries) returns Member[]|error {
         string resourcePath = string `/cards/${getEncodedUri(id)}/membersVoted`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1172,7 +1172,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function post cards/[TrelloID id]/membersVoted(map<string|string[]> headers = {}, *Cardsidmembersvoted1Queries queries) returns error? {
+    resource isolated function post cards/[TrelloID id]/membersVoted(map<string|string[]> headers = {}, *Cardsidmembersvoted1Queries queries) returns Member|error {
         string resourcePath = string `/cards/${getEncodedUri(id)}/membersVoted`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1187,7 +1187,7 @@ public isolated client class Client {
     # + id - The ID of the Card
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function get cards/[TrelloID id]/pluginData(map<string|string[]> headers = {}) returns error? {
+    resource isolated function get cards/[TrelloID id]/pluginData(map<string|string[]> headers = {}) returns PluginData[]|error {
         string resourcePath = string `/cards/${getEncodedUri(id)}/pluginData`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1202,7 +1202,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function get cards/[TrelloID id]/stickers(map<string|string[]> headers = {}, *GetCardsIdStickersQueries queries) returns error? {
+    resource isolated function get cards/[TrelloID id]/stickers(map<string|string[]> headers = {}, *GetCardsIdStickersQueries queries) returns Sticker[]|error {
         string resourcePath = string `/cards/${getEncodedUri(id)}/stickers`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1217,7 +1217,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function post cards/[TrelloID id]/stickers(map<string|string[]> headers = {}, *PostCardsIdStickersQueries queries) returns error? {
+    resource isolated function post cards/[TrelloID id]/stickers(map<string|string[]> headers = {}, *PostCardsIdStickersQueries queries) returns Sticker|error {
         string resourcePath = string `/cards/${getEncodedUri(id)}/stickers`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1234,7 +1234,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function get cards/[TrelloID id]/stickers/[TrelloID idSticker](map<string|string[]> headers = {}, *GetCardsIdStickersIdstickerQueries queries) returns error? {
+    resource isolated function get cards/[TrelloID id]/stickers/[TrelloID idSticker](map<string|string[]> headers = {}, *GetCardsIdStickersIdstickerQueries queries) returns Sticker|error {
         string resourcePath = string `/cards/${getEncodedUri(id)}/stickers/${getEncodedUri(idSticker)}`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1250,7 +1250,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function put cards/[TrelloID id]/stickers/[TrelloID idSticker](map<string|string[]> headers = {}, *PutCardsIdStickersIdstickerQueries queries) returns error? {
+    resource isolated function put cards/[TrelloID id]/stickers/[TrelloID idSticker](map<string|string[]> headers = {}, *PutCardsIdStickersIdstickerQueries queries) returns Sticker|error {
         string resourcePath = string `/cards/${getEncodedUri(id)}/stickers/${getEncodedUri(idSticker)}`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1266,7 +1266,7 @@ public isolated client class Client {
     # + idSticker - The ID of the sticker
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function delete cards/[TrelloID id]/stickers/[TrelloID idSticker](map<string|string[]> headers = {}) returns error? {
+    resource isolated function delete cards/[TrelloID id]/stickers/[TrelloID idSticker](map<string|string[]> headers = {}) returns Sticker|error {
         string resourcePath = string `/cards/${getEncodedUri(id)}/stickers/${getEncodedUri(idSticker)}`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1282,7 +1282,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function put cards/[TrelloID id]/actions/[TrelloID idAction]/comments(map<string|string[]> headers = {}, *PutCardsIdActionsIdactionCommentsQueries queries) returns error? {
+    resource isolated function put cards/[TrelloID id]/actions/[TrelloID idAction]/comments(map<string|string[]> headers = {}, *PutCardsIdActionsIdactionCommentsQueries queries) returns Action|error {
         string resourcePath = string `/cards/${getEncodedUri(id)}/actions/${getEncodedUri(idAction)}/comments`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1298,7 +1298,7 @@ public isolated client class Client {
     # + idAction - The ID of the comment action to update
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function delete cards/[TrelloID id]/actions/[TrelloID idAction]/comments(map<string|string[]> headers = {}) returns error? {
+    resource isolated function delete cards/[TrelloID id]/actions/[TrelloID idAction]/comments(map<string|string[]> headers = {}) returns Action|error {
         string resourcePath = string `/cards/${getEncodedUri(id)}/actions/${getEncodedUri(idAction)}/comments`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1313,7 +1313,7 @@ public isolated client class Client {
     # + idCustomField - ID of the Custom Field on the card
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function put cards/[TrelloID idCard]/customField/[TrelloID idCustomField]/item(IdCustomFieldItemBody payload, map<string|string[]> headers = {}) returns error? {
+    resource isolated function put cards/[TrelloID idCard]/customField/[TrelloID idCustomField]/item(IdCustomFieldItemBody payload, map<string|string[]> headers = {}) returns Card|error {
         string resourcePath = string `/cards/${getEncodedUri(idCard)}/customField/${getEncodedUri(idCustomField)}/item`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1330,7 +1330,7 @@ public isolated client class Client {
     # + idCard - The ID of the card
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function put cards/[string idCard]/customFields(IdCardCustomFieldsBody payload, map<string|string[]> headers = {}) returns error? {
+    resource isolated function put cards/[string idCard]/customFields(IdCardCustomFieldsBody payload, map<string|string[]> headers = {}) returns CustomField[]|error {
         string resourcePath = string `/cards/${getEncodedUri(idCard)}/customFields`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1378,7 +1378,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function post cards/[TrelloID id]/idLabels(map<string|string[]> headers = {}, *PostCardsIdIdlabelsQueries queries) returns error? {
+    resource isolated function post cards/[TrelloID id]/idLabels(map<string|string[]> headers = {}, *PostCardsIdIdlabelsQueries queries) returns string[]|error {
         string resourcePath = string `/cards/${getEncodedUri(id)}/idLabels`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1394,7 +1394,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function post cards/[TrelloID id]/idMembers(map<string|string[]> headers = {}, *PostCardsIdIdmembersQueries queries) returns error? {
+    resource isolated function post cards/[TrelloID id]/idMembers(map<string|string[]> headers = {}, *PostCardsIdIdmembersQueries queries) returns Member[]|error {
         string resourcePath = string `/cards/${getEncodedUri(id)}/idMembers`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1410,7 +1410,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function post cards/[TrelloID id]/labels(map<string|string[]> headers = {}, *PostCardsIdLabelsQueries queries) returns error? {
+    resource isolated function post cards/[TrelloID id]/labels(map<string|string[]> headers = {}, *PostCardsIdLabelsQueries queries) returns Label|error {
         string resourcePath = string `/cards/${getEncodedUri(id)}/labels`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1425,7 +1425,7 @@ public isolated client class Client {
     # + id - The ID of the Card
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function post cards/[TrelloID id]/markAssociatedNotificationsRead(map<string|string[]> headers = {}) returns error? {
+    resource isolated function post cards/[TrelloID id]/markAssociatedNotificationsRead(map<string|string[]> headers = {}) returns Card|error {
         string resourcePath = string `/cards/${getEncodedUri(id)}/markAssociatedNotificationsRead`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1441,7 +1441,7 @@ public isolated client class Client {
     # + idLabel - The ID of the label to remove
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function delete cards/[TrelloID id]/idLabels/[TrelloID idLabel](map<string|string[]> headers = {}) returns error? {
+    resource isolated function delete cards/[TrelloID id]/idLabels/[TrelloID idLabel](map<string|string[]> headers = {}) returns Label|error {
         string resourcePath = string `/cards/${getEncodedUri(id)}/idLabels/${getEncodedUri(idLabel)}`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1456,7 +1456,7 @@ public isolated client class Client {
     # + idMember - The ID of the member to remove from the card
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function delete cards/[TrelloID id]/idMembers/[TrelloID idMember](map<string|string[]> headers = {}) returns error? {
+    resource isolated function delete cards/[TrelloID id]/idMembers/[TrelloID idMember](map<string|string[]> headers = {}) returns Member[]|error {
         string resourcePath = string `/cards/${getEncodedUri(id)}/idMembers/${getEncodedUri(idMember)}`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1471,7 +1471,7 @@ public isolated client class Client {
     # + idMember - The ID of the member whose vote to remove
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function delete cards/[TrelloID id]/membersVoted/[TrelloID idMember](map<string|string[]> headers = {}) returns error? {
+    resource isolated function delete cards/[TrelloID id]/membersVoted/[TrelloID idMember](map<string|string[]> headers = {}) returns Member|error {
         string resourcePath = string `/cards/${getEncodedUri(id)}/membersVoted/${getEncodedUri(idMember)}`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1505,7 +1505,7 @@ public isolated client class Client {
     # + idChecklist - The ID of the checklist to delete
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function delete cards/[TrelloID id]/checklists/[TrelloID idChecklist](map<string|string[]> headers = {}) returns error? {
+    resource isolated function delete cards/[TrelloID id]/checklists/[TrelloID idChecklist](map<string|string[]> headers = {}) returns Checklist[]|error {
         string resourcePath = string `/cards/${getEncodedUri(id)}/checklists/${getEncodedUri(idChecklist)}`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1519,7 +1519,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function post checklists(map<string|string[]> headers = {}, *PostChecklistsQueries queries) returns error? {
+    resource isolated function post checklists(map<string|string[]> headers = {}, *PostChecklistsQueries queries) returns Checklist|error {
         string resourcePath = string `/checklists`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1536,7 +1536,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function get checklists/[TrelloID id](map<string|string[]> headers = {}, *GetChecklistsIdQueries queries) returns error? {
+    resource isolated function get checklists/[TrelloID id](map<string|string[]> headers = {}, *GetChecklistsIdQueries queries) returns Checklist|error {
         string resourcePath = string `/checklists/${getEncodedUri(id)}`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1551,7 +1551,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function put checklists/[TrelloID id](map<string|string[]> headers = {}, *PutCheclistsIdQueries queries) returns error? {
+    resource isolated function put checklists/[TrelloID id](map<string|string[]> headers = {}, *PutCheclistsIdQueries queries) returns Checklist|error {
         string resourcePath = string `/checklists/${getEncodedUri(id)}`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1567,7 +1567,7 @@ public isolated client class Client {
     # + id - ID of a checklist
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function delete checklists/[TrelloID id](map<string|string[]> headers = {}) returns error? {
+    resource isolated function delete checklists/[TrelloID id](map<string|string[]> headers = {}) returns Checklist|error {
         string resourcePath = string `/checklists/${getEncodedUri(id)}`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1582,7 +1582,7 @@ public isolated client class Client {
     # + 'field - Field to update
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function get checklists/[TrelloID id]/["name"|"pos" 'field](map<string|string[]> headers = {}) returns error? {
+    resource isolated function get checklists/[TrelloID id]/["name"|"pos" 'field](map<string|string[]> headers = {}) returns Checklist|error {
         string resourcePath = string `/checklists/${getEncodedUri(id)}/${getEncodedUri('field)}`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1598,7 +1598,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function put checklists/[TrelloID id]/["name"|"pos" 'field](map<string|string[]> headers = {}, *PutChecklistsIdFieldQueries queries) returns error? {
+    resource isolated function put checklists/[TrelloID id]/["name"|"pos" 'field](map<string|string[]> headers = {}, *PutChecklistsIdFieldQueries queries) returns Checklist|error {
         string resourcePath = string `/checklists/${getEncodedUri(id)}/${getEncodedUri('field)}`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1615,7 +1615,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function get checklists/[TrelloID id]/board(map<string|string[]> headers = {}, *GetChecklistsIdBoardQueries queries) returns error? {
+    resource isolated function get checklists/[TrelloID id]/board(map<string|string[]> headers = {}, *GetChecklistsIdBoardQueries queries) returns Board|error {
         string resourcePath = string `/checklists/${getEncodedUri(id)}/board`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1629,7 +1629,7 @@ public isolated client class Client {
     # + id - ID of a checklist
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function get checklists/[TrelloID id]/cards(map<string|string[]> headers = {}) returns error? {
+    resource isolated function get checklists/[TrelloID id]/cards(map<string|string[]> headers = {}) returns Card[]|error {
         string resourcePath = string `/checklists/${getEncodedUri(id)}/cards`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1644,7 +1644,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function get checklists/[TrelloID id]/checkItems(map<string|string[]> headers = {}, *GetChecklistsIdCheckitemsQueries queries) returns error? {
+    resource isolated function get checklists/[TrelloID id]/checkItems(map<string|string[]> headers = {}, *GetChecklistsIdCheckitemsQueries queries) returns CheckItem[]|error {
         string resourcePath = string `/checklists/${getEncodedUri(id)}/checkItems`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1659,7 +1659,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function post checklists/[TrelloID id]/checkItems(map<string|string[]> headers = {}, *PostChecklistsIdCheckitemsQueries queries) returns error? {
+    resource isolated function post checklists/[TrelloID id]/checkItems(map<string|string[]> headers = {}, *PostChecklistsIdCheckitemsQueries queries) returns CheckItem|error {
         string resourcePath = string `/checklists/${getEncodedUri(id)}/checkItems`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1677,7 +1677,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function get checklists/[TrelloID id]/checkItems/[TrelloID idCheckItem](map<string|string[]> headers = {}, *GetChecklistsIdCheckitemsIdcheckitemQueries queries) returns error? {
+    resource isolated function get checklists/[TrelloID id]/checkItems/[TrelloID idCheckItem](map<string|string[]> headers = {}, *GetChecklistsIdCheckitemsIdcheckitemQueries queries) returns CheckItem|error {
         string resourcePath = string `/checklists/${getEncodedUri(id)}/checkItems/${getEncodedUri(idCheckItem)}`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1692,7 +1692,7 @@ public isolated client class Client {
     # + idCheckItem - ID of the check item to retrieve
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function delete checklists/[TrelloID id]/checkItems/[TrelloID idCheckItem](map<string|string[]> headers = {}) returns error? {
+    resource isolated function delete checklists/[TrelloID id]/checkItems/[TrelloID idCheckItem](map<string|string[]> headers = {}) returns CheckItem|error {
         string resourcePath = string `/checklists/${getEncodedUri(id)}/checkItems/${getEncodedUri(idCheckItem)}`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1753,7 +1753,7 @@ public isolated client class Client {
     # + id - ID of the Custom Field
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function delete customFields/[TrelloID id](map<string|string[]> headers = {}) returns error? {
+    resource isolated function delete customFields/[TrelloID id](map<string|string[]> headers = {}) returns CustomField|error {
         string resourcePath = string `/customFields/${getEncodedUri(id)}`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1767,7 +1767,7 @@ public isolated client class Client {
     # + id - ID of the customfield
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function get customFields/[TrelloID id]/options(map<string|string[]> headers = {}) returns error? {
+    resource isolated function get customFields/[TrelloID id]/options(map<string|string[]> headers = {}) returns CustomFieldOption[]|error {
         string resourcePath = string `/customFields/${getEncodedUri(id)}/options`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1781,7 +1781,7 @@ public isolated client class Client {
     # + id - ID of the customfield
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function post customFields/[TrelloID id]/options(map<string|string[]> headers = {}) returns error? {
+    resource isolated function post customFields/[TrelloID id]/options(map<string|string[]> headers = {}) returns CustomFieldOption|error {
         string resourcePath = string `/customFields/${getEncodedUri(id)}/options`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1797,7 +1797,7 @@ public isolated client class Client {
     # + idCustomFieldOption - ID of the customfieldoption to retrieve
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function get customFields/[TrelloID id]/options/[TrelloID idCustomFieldOption](map<string|string[]> headers = {}) returns error? {
+    resource isolated function get customFields/[TrelloID id]/options/[TrelloID idCustomFieldOption](map<string|string[]> headers = {}) returns CustomFieldOption|error {
         string resourcePath = string `/customFields/${getEncodedUri(id)}/options/${getEncodedUri(idCustomFieldOption)}`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1812,7 +1812,7 @@ public isolated client class Client {
     # + idCustomFieldOption - ID of the customfieldoption to retrieve
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function delete customFields/[TrelloID id]/options/[TrelloID idCustomFieldOption](map<string|string[]> headers = {}) returns error? {
+    resource isolated function delete customFields/[TrelloID id]/options/[TrelloID idCustomFieldOption](map<string|string[]> headers = {}) returns CustomFieldOption|error {
         string resourcePath = string `/customFields/${getEncodedUri(id)}/options/${getEncodedUri(idCustomFieldOption)}`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1867,7 +1867,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function get enterprises/[TrelloID id]/admins(map<string|string[]> headers = {}, *GetEnterprisesIdAdminsQueries queries) returns EnterpriseAdmin|error {
+    resource isolated function get enterprises/[TrelloID id]/admins(map<string|string[]> headers = {}, *GetEnterprisesIdAdminsQueries queries) returns EnterpriseAdmin[]|error {
         string resourcePath = string `/enterprises/${getEncodedUri(id)}/admins`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1952,7 +1952,7 @@ public isolated client class Client {
         return self.clientEp->get(resourcePath, headers);
     }
 
-    resource isolated function put enterprises/[TrelloID id]/enterpriseJoinRequest/bulk(map<string|string[]> headers = {}, *PutEnterprisesIdEnterpriseJoinRequestBulkQueries queries) returns error? {
+    resource isolated function put enterprises/[TrelloID id]/enterpriseJoinRequest/bulk(map<string|string[]> headers = {}, *PutEnterprisesIdEnterpriseJoinRequestBulkQueries queries) returns Enterprise|error {
         string resourcePath = string `/enterprises/$${getEncodedUri(id)}/enterpriseJoinRequest/bulk`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -1999,7 +1999,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function post enterprises/[string id]/tokens(map<string|string[]> headers = {}, *PostEnterprisesIdTokensQueries queries) returns error? {
+    resource isolated function post enterprises/[string id]/tokens(map<string|string[]> headers = {}, *PostEnterprisesIdTokensQueries queries) returns Token[]|error {
         string resourcePath = string `/enterprises/${getEncodedUri(id)}/tokens`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -2049,7 +2049,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function put enterprises/[TrelloID id]/members/[TrelloID idMember]/deactivated(map<string|string[]> headers = {}, *EnterprisesIdMembersIdMemberDeactivatedQueries queries) returns error? {
+    resource isolated function put enterprises/[TrelloID id]/members/[TrelloID idMember]/deactivated(map<string|string[]> headers = {}, *EnterprisesIdMembersIdMemberDeactivatedQueries queries) returns Member|error {
         string resourcePath = string `/enterprises/${getEncodedUri(id)}/members/${getEncodedUri(idMember)}/deactivated`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -2065,7 +2065,7 @@ public isolated client class Client {
     # + idMember - ID of member to be made an admin of enterprise
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function put enterprises/[TrelloID id]/admins/[TrelloID idMember](map<string|string[]> headers = {}) returns error? {
+    resource isolated function put enterprises/[TrelloID id]/admins/[TrelloID idMember](map<string|string[]> headers = {}) returns Member|error {
         string resourcePath = string `/enterprises/${getEncodedUri(id)}/admins/${getEncodedUri(idMember)}`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -2081,7 +2081,7 @@ public isolated client class Client {
     # + idMember - ID of the member to be removed as an admin from enterprise
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function delete enterprises/[TrelloID id]/admins/[TrelloID idMember](map<string|string[]> headers = {}) returns error? {
+    resource isolated function delete enterprises/[TrelloID id]/admins/[TrelloID idMember](map<string|string[]> headers = {}) returns Member|error {
         string resourcePath = string `/enterprises/${getEncodedUri(id)}/admins/${getEncodedUri(idMember)}`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -2096,7 +2096,7 @@ public isolated client class Client {
     # + idOrg - ID of the organization to be removed from the enterprise
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function delete enterprises/[TrelloID id]/organizations/[TrelloID idOrg](map<string|string[]> headers = {}) returns error? {
+    resource isolated function delete enterprises/[TrelloID id]/organizations/[TrelloID idOrg](map<string|string[]> headers = {}) returns Organization|error {
         string resourcePath = string `/enterprises/${getEncodedUri(id)}/organizations/${getEncodedUri(idOrg)}`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -2111,7 +2111,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function get labels/[TrelloID id](map<string|string[]> headers = {}, *GetLabelsIdQueries queries) returns error? {
+    resource isolated function get labels/[TrelloID id](map<string|string[]> headers = {}, *GetLabelsIdQueries queries) returns Label|error {
         string resourcePath = string `/labels/${getEncodedUri(id)}`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -2126,7 +2126,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function put labels/[TrelloID id](map<string|string[]> headers = {}, *PutLabelsIdQueries queries) returns error? {
+    resource isolated function put labels/[TrelloID id](map<string|string[]> headers = {}, *PutLabelsIdQueries queries) returns Label|error {
         string resourcePath = string `/labels/${getEncodedUri(id)}`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -2141,7 +2141,7 @@ public isolated client class Client {
     # + id - The ID of the Label
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function delete labels/[TrelloID id](map<string|string[]> headers = {}) returns error? {
+    resource isolated function delete labels/[TrelloID id](map<string|string[]> headers = {}) returns Label|error {
         string resourcePath = string `/labels/${getEncodedUri(id)}`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -2157,7 +2157,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function put labels/[string id]/["color"|"name" 'field](map<string|string[]> headers = {}, *PutLabelsIdFieldQueries queries) returns error? {
+    resource isolated function put labels/[string id]/["color"|"name" 'field](map<string|string[]> headers = {}, *PutLabelsIdFieldQueries queries) returns Label|error {
         string resourcePath = string `/labels/${getEncodedUri(id)}/${getEncodedUri('field)}`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -2172,7 +2172,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function post labels(map<string|string[]> headers = {}, *PostLabelsQueries queries) returns error? {
+    resource isolated function post labels(map<string|string[]> headers = {}, *PostLabelsQueries queries) returns Label|error {
         string resourcePath = string `/labels`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -2203,7 +2203,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function put lists/[string id](map<string|string[]> headers = {}, *PutListsIdQueries queries) returns error? {
+    resource isolated function put lists/[string id](map<string|string[]> headers = {}, *PutListsIdQueries queries) returns TrelloList|error {
         string resourcePath = string `/lists/${getEncodedUri(id)}`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -2235,7 +2235,7 @@ public isolated client class Client {
     # + id - The ID of the list
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function post lists/[TrelloID id]/archiveAllCards(map<string|string[]> headers = {}) returns error? {
+    resource isolated function post lists/[TrelloID id]/archiveAllCards(map<string|string[]> headers = {}) returns Card[]|error {
         string resourcePath = string `/lists/${getEncodedUri(id)}/archiveAllCards`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -2251,7 +2251,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function post lists/[TrelloID id]/moveAllCards(map<string|string[]> headers = {}, *PostListsIdMoveallcardsQueries queries) returns error? {
+    resource isolated function post lists/[TrelloID id]/moveAllCards(map<string|string[]> headers = {}, *PostListsIdMoveallcardsQueries queries) returns Card[]|error {
         string resourcePath = string `/lists/${getEncodedUri(id)}/moveAllCards`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -2267,7 +2267,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function put lists/[TrelloID id]/closed(map<string|string[]> headers = {}, *PutListsIdClosedQueries queries) returns error? {
+    resource isolated function put lists/[TrelloID id]/closed(map<string|string[]> headers = {}, *PutListsIdClosedQueries queries) returns TrelloList|error {
         string resourcePath = string `/lists/${getEncodedUri(id)}/closed`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -2283,7 +2283,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function put lists/[TrelloID id]/idBoard(map<string|string[]> headers = {}, *PutIdIdboardQueries queries) returns error? {
+    resource isolated function put lists/[TrelloID id]/idBoard(map<string|string[]> headers = {}, *PutIdIdboardQueries queries) returns TrelloList|error {
         string resourcePath = string `/lists/${getEncodedUri(id)}/idBoard`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -2300,7 +2300,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function put lists/[TrelloID id]/["name"|"pos"|"subscribed" 'field](map<string|string[]> headers = {}, *PutListsIdFieldQueries queries) returns error? {
+    resource isolated function put lists/[TrelloID id]/["name"|"pos"|"subscribed" 'field](map<string|string[]> headers = {}, *PutListsIdFieldQueries queries) returns TrelloList|error {
         string resourcePath = string `/lists/${getEncodedUri(id)}/${getEncodedUri('field)}`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -2317,7 +2317,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function get lists/[string id]/actions(map<string|string[]> headers = {}, *GetListsIdActionsQueries queries) returns error? {
+    resource isolated function get lists/[string id]/actions(map<string|string[]> headers = {}, *GetListsIdActionsQueries queries) returns Action[]|error {
         string resourcePath = string `/lists/${getEncodedUri(id)}/actions`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -2332,7 +2332,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function get lists/[string id]/board(map<string|string[]> headers = {}, *GetListsIdBoardQueries queries) returns error? {
+    resource isolated function get lists/[string id]/board(map<string|string[]> headers = {}, *GetListsIdBoardQueries queries) returns Board|error {
         string resourcePath = string `/lists/${getEncodedUri(id)}/board`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -2486,7 +2486,7 @@ public isolated client class Client {
     # + idBackground - The ID of the board background
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function delete members/[TrelloID id]/boardBackgrounds/[TrelloID idBackground](map<string|string[]> headers = {}) returns error? {
+    resource isolated function delete members/[TrelloID id]/boardBackgrounds/[TrelloID idBackground](map<string|string[]> headers = {}) returns BoardBackground|error {
         string resourcePath = string `/members/${getEncodedUri(id)}/boardBackgrounds/${getEncodedUri(idBackground)}`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -2500,7 +2500,7 @@ public isolated client class Client {
     # + id - The ID or username of the member
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function get members/[TrelloID id]/boardStars(map<string|string[]> headers = {}) returns error? {
+    resource isolated function get members/[TrelloID id]/boardStars(map<string|string[]> headers = {}) returns BoardStars[]|error {
         string resourcePath = string `/members/${getEncodedUri(id)}/boardStars`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -2548,7 +2548,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function put members/[TrelloID id]/boardStars/[TrelloID idStar](map<string|string[]> headers = {}, *PutMembersIdBoardstarsIdstarQueries queries) returns error? {
+    resource isolated function put members/[TrelloID id]/boardStars/[TrelloID idStar](map<string|string[]> headers = {}, *PutMembersIdBoardstarsIdstarQueries queries) returns BoardStars|error {
         string resourcePath = string `/members/${getEncodedUri(id)}/boardStars/${getEncodedUri(idStar)}`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -2565,7 +2565,7 @@ public isolated client class Client {
     # + idStar - The ID of the board star
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function delete members/[TrelloID id]/boardStars/[TrelloID idStar](map<string|string[]> headers = {}) returns error? {
+    resource isolated function delete members/[TrelloID id]/boardStars/[TrelloID idStar](map<string|string[]> headers = {}) returns BoardStars|error {
         string resourcePath = string `/members/${getEncodedUri(id)}/boardStars/${getEncodedUri(idStar)}`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -2687,7 +2687,7 @@ public isolated client class Client {
     # + idBackground - The ID of the custom background
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function delete members/[id id]/customBoardBackgrounds/[TrelloID idBackground](map<string|string[]> headers = {}) returns error? {
+    resource isolated function delete members/[id id]/customBoardBackgrounds/[TrelloID idBackground](map<string|string[]> headers = {}) returns BoardBackground|error {
         string resourcePath = string `/members/${getEncodedUri(id)}/customBoardBackgrounds/${getEncodedUri(idBackground)}`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -2794,7 +2794,7 @@ public isolated client class Client {
     # + idSticker - The ID of the uploaded sticker
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function delete members/[TrelloID id]/customStickers/[TrelloID idSticker](map<string|string[]> headers = {}) returns error? {
+    resource isolated function delete members/[TrelloID id]/customStickers/[TrelloID idSticker](map<string|string[]> headers = {}) returns CustomSticker|error {
         string resourcePath = string `/members/${getEncodedUri(id)}/customStickers/${getEncodedUri(idSticker)}`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -2917,7 +2917,7 @@ public isolated client class Client {
     # + idSearch - The ID of the saved search to delete
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function delete members/[string id]/savedSearches/[string idSearch](map<string|string[]> headers = {}) returns error? {
+    resource isolated function delete members/[string id]/savedSearches/[string idSearch](map<string|string[]> headers = {}) returns SavedSearch|error {
         string resourcePath = string `/members/${getEncodedUri(id)}/savedSearches/${getEncodedUri(idSearch)}`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -2947,7 +2947,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function post members/[string id]/avatar(map<string|string[]> headers = {}, *MembersidavatarQueries queries) returns error? {
+    resource isolated function post members/[string id]/avatar(map<string|string[]> headers = {}, *MembersidavatarQueries queries) returns Member|error {
         string resourcePath = string `/members/${getEncodedUri(id)}/avatar`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -2963,7 +2963,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function post members/[TrelloID id]/oneTimeMessagesDismissed(map<string|string[]> headers = {}, *PostMembersIdOnetimemessagesdismissedQueries queries) returns error? {
+    resource isolated function post members/[TrelloID id]/oneTimeMessagesDismissed(map<string|string[]> headers = {}, *PostMembersIdOnetimemessagesdismissedQueries queries) returns Member|error {
         string resourcePath = string `/members/${getEncodedUri(id)}/oneTimeMessagesDismissed`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -3272,7 +3272,7 @@ public isolated client class Client {
     # + id - The ID or name of the Organization
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function delete organizations/[TrelloID id](map<string|string[]> headers = {}) returns error? {
+    resource isolated function delete organizations/[TrelloID id](map<string|string[]> headers = {}) returns Organization|error {
         string resourcePath = string `/organizations/${getEncodedUri(id)}`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -3375,7 +3375,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function put organizations/[TrelloID id]/members(map<string|string[]> headers = {}, *PutOrganizationsIdMembersQueries queries) returns error? {
+    resource isolated function put organizations/[TrelloID id]/members(map<string|string[]> headers = {}, *PutOrganizationsIdMembersQueries queries) returns Member[]|error {
         string resourcePath = string `/organizations/${getEncodedUri(id)}/members`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -3482,7 +3482,7 @@ public isolated client class Client {
     # + idMember - The ID of the Member to remove from the Workspace
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function delete organizations/[Id2 id]/members/[TrelloID idMember](map<string|string[]> headers = {}) returns error? {
+    resource isolated function delete organizations/[Id2 id]/members/[TrelloID idMember](map<string|string[]> headers = {}) returns Member|error {
         string resourcePath = string `/organizations/${getEncodedUri(id)}/members/${getEncodedUri(idMember)}`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -3498,7 +3498,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function put organizations/[TrelloID id]/members/[IdMember1 idMember]/deactivated(map<string|string[]> headers = {}, *PutOrganizationsIdMembersIdmemberDeactivatedQueries queries) returns error? {
+    resource isolated function put organizations/[TrelloID id]/members/[IdMember1 idMember]/deactivated(map<string|string[]> headers = {}, *PutOrganizationsIdMembersIdmemberDeactivatedQueries queries) returns Member|error {
         string resourcePath = string `/organizations/${getEncodedUri(id)}/members/${getEncodedUri(idMember)}/deactivated`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -3529,7 +3529,7 @@ public isolated client class Client {
     # + id - The ID or name of the organization
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function delete organizations/[TrelloID id]/logo(map<string|string[]> headers = {}) returns error? {
+    resource isolated function delete organizations/[TrelloID id]/logo(map<string|string[]> headers = {}) returns Organization|error {
         string resourcePath = string `/organizations/${getEncodedUri(id)}/logo`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -3544,7 +3544,7 @@ public isolated client class Client {
     # + idMember - The ID of the member to remove from the Workspace
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function delete organizations/[TrelloID id]/members/[TrelloID idMember]/all(map<string|string[]> headers = {}) returns error? {
+    resource isolated function delete organizations/[TrelloID id]/members/[TrelloID idMember]/all(map<string|string[]> headers = {}) returns Member|error {
         string resourcePath = string `/organizations/${getEncodedUri(id)}/members/${getEncodedUri(idMember)}/all`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -3558,7 +3558,7 @@ public isolated client class Client {
     # + id - The ID or name of the organization
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function delete organizations/[TrelloID id]/prefs/associatedDomain(map<string|string[]> headers = {}) returns error? {
+    resource isolated function delete organizations/[TrelloID id]/prefs/associatedDomain(map<string|string[]> headers = {}) returns Organization|error {
         string resourcePath = string `/organizations/${getEncodedUri(id)}/prefs/associatedDomain`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -3572,7 +3572,7 @@ public isolated client class Client {
     # + id - The ID or name of the organization
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function delete organizations/[TrelloID id]/prefs/orgInviteRestrict(map<string|string[]> headers = {}) returns error? {
+    resource isolated function delete organizations/[TrelloID id]/prefs/orgInviteRestrict(map<string|string[]> headers = {}) returns Organization|error {
         string resourcePath = string `/organizations/${getEncodedUri(id)}/prefs/orgInviteRestrict`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -3587,7 +3587,7 @@ public isolated client class Client {
     # + idTag - The ID of the tag to delete
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function delete organizations/[string id]/tags/[string idTag](map<string|string[]> headers = {}) returns error? {
+    resource isolated function delete organizations/[string id]/tags/[string idTag](map<string|string[]> headers = {}) returns Tag|error {
         string resourcePath = string `/organizations/${getEncodedUri(id)}/tags/${getEncodedUri(idTag)}`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -3602,7 +3602,7 @@ public isolated client class Client {
     # + idBoard - The ID of the board to check for new billable guests
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function get organizations/[TrelloID id]/newBillableGuests/[TrelloID idBoard](map<string|string[]> headers = {}) returns error? {
+    resource isolated function get organizations/[TrelloID id]/newBillableGuests/[TrelloID idBoard](map<string|string[]> headers = {}) returns Member|error {
         string resourcePath = string `/organizations/${getEncodedUri(id)}/newBillableGuests/${getEncodedUri(idBoard)}`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -3652,7 +3652,7 @@ public isolated client class Client {
     # + id - The ID of the Power-Up
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function get plugins/[TrelloID id]/compliance/memberPrivacy(map<string|string[]> headers = {}) returns error? {
+    resource isolated function get plugins/[TrelloID id]/compliance/memberPrivacy(map<string|string[]> headers = {}) returns Plugin|error {
         string resourcePath = string `/plugins/${getEncodedUri(id)}/compliance/memberPrivacy`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -3684,7 +3684,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function get search(map<string|string[]> headers = {}, *GetSearchQueries queries) returns InlineResponseItems20014[]|error {
+    resource isolated function get search(map<string|string[]> headers = {}, *GetSearchQueries queries) returns InlineResponseItems20014|error {
         string resourcePath = string `/search`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -3779,7 +3779,7 @@ public isolated client class Client {
     # + headers - Headers to be sent with the request 
     # + queries - Queries to be sent with the request 
     # + return - Success 
-    resource isolated function put tokens/[string token]/webhooks/[TrelloID idWebhook](map<string|string[]> headers = {}, *Tokenstokenwebhooks1Queries queries) returns error? {
+    resource isolated function put tokens/[string token]/webhooks/[TrelloID idWebhook](map<string|string[]> headers = {}, *Tokenstokenwebhooks1Queries queries) returns Webhook|error {
         string resourcePath = string `/tokens/${getEncodedUri(token)}/webhooks/${getEncodedUri(idWebhook)}`;
         map<anydata> queryParam = {...queries};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -3794,7 +3794,7 @@ public isolated client class Client {
     # + idWebhook - ID of the [Webhooks](ref:webhooks) to retrieve
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function delete tokens/[string token]/webhooks/[TrelloID idWebhook](map<string|string[]> headers = {}) returns error? {
+    resource isolated function delete tokens/[string token]/webhooks/[TrelloID idWebhook](map<string|string[]> headers = {}) returns Webhook|error {
         string resourcePath = string `/tokens/${getEncodedUri(token)}/webhooks/${getEncodedUri(idWebhook)}`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -3803,7 +3803,7 @@ public isolated client class Client {
         return self.clientEp->delete(resourcePath, headers = headers);
     }
 
-    resource isolated function delete tokens/[string token](map<string|string[]> headers = {}) returns error? {
+    resource isolated function delete tokens/[string token](map<string|string[]> headers = {}) returns Token|error {
         string resourcePath = string `/tokens/${getEncodedUri(token)}/`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -3857,7 +3857,7 @@ public isolated client class Client {
     # + id - ID of the webhook to retrieve
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function delete webhooks/[TrelloID id](map<string|string[]> headers = {}) returns error? {
+    resource isolated function delete webhooks/[TrelloID id](map<string|string[]> headers = {}) returns Webhook|error {
         string resourcePath = string `/webhooks/${getEncodedUri(id)}`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
@@ -3872,7 +3872,7 @@ public isolated client class Client {
     # + 'field - Field to retrieve. One of: `active`, `callbackURL`, `description`, `idModel`
     # + headers - Headers to be sent with the request 
     # + return - Success 
-    resource isolated function get webhooks/[TrelloID id]/["active"|"callbackURL"|"description"|"idModel"|"consecutiveFailures"|"firstConsecutiveFailDate" 'field](map<string|string[]> headers = {}) returns error? {
+    resource isolated function get webhooks/[TrelloID id]/["active"|"callbackURL"|"description"|"idModel"|"consecutiveFailures"|"firstConsecutiveFailDate" 'field](map<string|string[]> headers = {}) returns Webhook|error {
         string resourcePath = string `/webhooks/${getEncodedUri(id)}/${getEncodedUri('field)}`;
         map<anydata> queryParam = {};
         queryParam["key"] = self.apiKeyConfig.'key;
